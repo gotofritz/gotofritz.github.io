@@ -1,14 +1,12 @@
-# see https://docs.github.com/en/github/administering-a-repository/configuration-options-for-dependency-updates
+# see https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference
 version: 2
 updates:
-  # Maintain dependencies for GitHub Actions
+  # Only GitHub Actions: npm deps (prettier) aren't used in CI or the Makefile,
+  # and Hugo is bumped by .github/workflows/hugo-update.yml.
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "daily"
-
-  # Maintain dependencies for npm
-  - package-ecosystem: "npm"
-    directory: "/"
-    schedule:
-      interval: "daily"
+      interval: "monthly"
+    groups:
+      actions:
+        patterns: ["*"]

@@ -1,0 +1,29 @@
+# Dependabot can't bump HUGO_VERSION, so this does. Needs "Allow GitHub Actions
+# to create and approve pull requests" in Settings > Actions > General.
+name: Update Hugo
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Bump HUGO_VERSION to the latest release
+        id: bump
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          latest=$(gh release view --repo gohugoio/hugo --json tagName --jq '.tagName | ltrimstr("v")')
+          sed -i -E "s/HUGO_VERSION: .*/HUGO_VERSION: ${latest}/" .github/workflows/hugo.yaml
+          echo "version=${latest}" >> "$GITHUB_OUTPUT"
+      - uses: peter-evans/create-pull-request@v8
+        with:
+          branch: build/hugo-update
+          commit-message: "build: bump hugo to ${{ steps.bump.outputs.version }}"
+          title: "build: bump hugo to ${{ steps.bump.outputs.version }}"
+          body: "Release notes: https://github.com/gohugoio/hugo/releases/tag/v${{ steps.bump.outputs.version }}"

@@ -30,7 +30,7 @@
 
 	<body>
 		{{ $navclass := "" }}
-		{{ if and (not .IsPage) (.IsNode) }}
+		{{ if not .IsPage }}
 			{{ $navclass = "blog-listing" }}
 		{{ else }}
 			{{ $navclass = "blog-post" }}

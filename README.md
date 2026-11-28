@@ -1,57 +1,25 @@
-# My Hugo Bear Blog
+# gotofritz.github.io
 
-This is a static website built with the [Hugo Bear Blog](https://github.com/janraasch/hugo-bearblog) theme.
+Personal blog, built with [Hugo](https://gohugo.io/) and a customised copy of the [Hugo Bear Blog](https://github.com/janraasch/hugo-bearblog) theme (in `themes/hugo-bearblog`). Deployed to GitHub Pages on every push to `main`.
 
-## Theme Information
+## Usage
 
-This theme is based on [Bear Blog](https://bearblog.dev), a free, no-nonsense, super-fast blogging platform created by Herman.
-
-## Creating New Content
-
-To create a new page, run:
+Run `make` to list all commands. The common ones:
 
 ```bash
-hugo new my-new-page.md
+make serve                               # dev server, drafts included
+make post TITLE="Your Blog Post Title"   # long-form post, with a random feature image
+make tip TITLE="Your Quick Tip"          # quick tip: frontmatter and intro only
+make image POST=content/blog/<dir>       # regenerate the feature image
+make tags                                # existing tags, most used first
+make pr                                  # commit the latest post and open a PR
+make mastodon URL=https://hachyderm.io/@gotofritz/123   # add the Mastodon link and republish
 ```
 
-To create a new blog post, run:
+Posts are page bundles in `content/blog/YYYY-MM-DD-slug/`. The feature image is a glitched frame from a random video in `~/.yarkie/videos` (override with `VIDEOS=...` or `VIDEO=file.mp4`). With no videos available it glitches a random generated pattern instead.
 
-```bash
-hugo new blog/$(date +%Y-%m-%d)-a-title/index.md
-```
+Requirements: `hugo` (extended), `ffmpeg`, ImageMagick, and `gh` for `pr` and `mastodon`. `make mastodon` enables auto-merge on its PR, so "Allow auto-merge" must be on in the repo settings.
 
-For a more convenient workflow, you can add the scripts directory to your PATH:
+## Thanks
 
-```bash
-export PATH="$PATH:./scripts"
-```
-
-Then you can use the custom `hugo-new` script:
-
-```bash
-hugo-new "Your Blog Post Title"
-```
-
-This script will:
-
-- Create a new blog post with a date-prefixed filename
-- Automatically select a random image from `/Users/fritz/Documents/frames` and use it as the feature image
-
-## Development
-
-To run the development server:
-
-```bash
-hugo server --source ./exampleSite --themesDir ../..
-```
-
-## Deployment
-
-To deploy to GitHub Pages:
-
-1. Build the site: `hugo --source ./exampleSite --themesDir ../..`
-2. Commit and push to your GitHub repository
-
-## Special Thanks
-
-Special thanks to Herman for creating the original Bear Blog platform, and to Jan Raasch for creating the Hugo theme.
+To Herman for creating [Bear Blog](https://bearblog.dev), and to Jan Raasch for the Hugo theme.

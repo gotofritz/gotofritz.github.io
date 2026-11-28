@@ -27,7 +27,7 @@
 		</g>
 	</svg>
 </a>
-{{ if and (not .IsPage) (.IsNode) }}
+{{ if not .IsPage }}
 	<a href="/" class="masthead" aria-current="page">
 		<span class=""> {{ .Site.Title }} </span>
 	</a>

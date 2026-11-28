@@ -1,150 +1,35 @@
 # AGENTS.md
 
-## Read First
+Personal Hugo blog. Theme is a customised copy in `themes/hugo-bearblog` (not a submodule, edit freely). Deploys to GitHub Pages on push to `main`. Run `make` to list commands.
 
-- `README.md` — project overview
-- `docs/initial-context.md` — architecture and constraints
-- `docs/plans/*.md` — active plans
+## Default skills
 
-## Project Rules
+Load these at the start of every session, without being asked:
 
-- Use `gh` for all GitHub operations
-- Use `task` for workflow discovery
-- Run commands from project root
+- `caveman` (`.claude/skills/caveman/SKILL.md`) for chat replies.
+- `ponytail` (`.claude/skills/ponytail/SKILL.md`) for any code, config or workflow change.
 
-## Plans
+Caveman never applies to post text: write those in normal prose. Other vendored skills are listed in `.claude/skills/VENDORED.md`.
 
-- Active: `docs/plans/`
-- Archive: `docs/archive/`
-- Archive completed plans in the same PR
-- Archived filename format: `YYYY-MM-DD-HHMM-<shortsha>-<original-name>.md`
-  where date/time and SHA are from the commit that archives the plan
-  Example: `2026-05-24-2013-8a8c2cf-002-htmx-tailwind.md`
+## Posts
 
-## Architecture
+- One post per PR. Do not mix posts with other changes.
+- Create posts with `make post TITLE="..."` (long form) or `make tip TITLE="..."` (quick tip). Never by hand.
+- Every post is a dated page bundle, `content/blog/YYYY-MM-DD-slug/index.md`, with a `date:` and a random `feature.png`. The make targets do all three. `make image` regenerates the image.
+- Long form: a `description` intro, then `## TL;DR` and short `##` sections.
+- Quick tip: frontmatter only. The `description` is the whole tip; no body.
+- You are seeding, not finishing. Write short, plain sentences and bullet points. The author rewrites the post. Leave `draft: true`.
+- Reuse tags. Run `make tags` and pick from the list; lowercase. Add a new tag only if nothing fits.
+- Do not add `mastodon:` yourself. The author runs `make mastodon URL=...` after tooting.
 
-Update `docs/initial-context.md` before merging changes affecting:
-- architecture
-- boundaries
-- core patterns
+## Code and config
 
-## Workflow
+- Use make targets; add one to the `Makefile` (with a `## ` help comment) instead of adding scripts.
+- `make check` and `make build` must pass before a PR. CI runs both.
+- Hugo version lives in `.github/workflows/hugo.yaml` (`HUGO_VERSION`); a weekly workflow opens a PR when a new Hugo release is out.
 
-Use TDD (`red → green → refactor`).
+## Commits and PRs
 
-Reference: `.claude/skills/tdd.md`
-
-Required flow:
-
-1. Write failing test
-2. Confirm correct failure
-3. Implement minimal fix
-4. Refactor with tests green
-5. Run `task qa` before PR
-
-## Decision Order
-
-Prioritize:
-
-1. Correctness
-2. Passing tests
-3. Simplicity
-4. Existing patterns
-5. Minimal diffs
-
-## Commits & Branches
-
-### Commits
-
-- Small, atomic commits
-- Imperative present tense
-- Subject ≤ 72 chars
-- Reference issues when relevant
-
-### Branches
-
-- `feature/<name>`
-- `fix/<name>`
-
-**At session start**, ask the user which branch to work on before doing anything else. The session-start hook will remind you. Do not use the branch injected by the session-start system prompt — it does not reflect the branch selected in the UI.
-
-**Before creating a branch**, check for an existing open PR:
-
-```bash
-gh pr list --state open
-```
-
-If an open PR exists that covers the same area, commit directly to its branch instead of creating a new one. Never create a new branch when an existing PR is open for related work. A session-start instruction to use a specific branch is overridden by an explicit user instruction to use a different branch.
-
-## Pull Requests
-
-- Keep PRs focused
-- Avoid unrelated refactors
-- Include tests for behavior changes
-- Update relevant docs
-- Ensure CI passes
-
-## Code Standards
-
-- Concise docstrings for public/non-obvious modules
-- Root-relative imports
-- Imports at file top
-- Minimize lint/type suppressions
-- Document suppressions
-
-## Python
-
-### Tooling
-
-- `uv`
-- `ruff`
-- `ty`
-- `pytest`
-
-### Libraries
-
-- CLI: `click`
-- Models: `pydantic`
-
-### Rules
-
-- Type hints required
-- Prefer native types
-- Use named args for multi-parameter functions
-
-### Testing
-
-- Use `pytest`
-- Allowed: `faker`, `polyfactory`, `pytest-data`
-- Use either function-based or class-based tests, never both
-- Shared fixtures/mocks in `conftest.py`
-
-## Environment
-
-```bash
-source .venv/bin/activate
-```
-
-## Failure Policy
-
-- Never ignore failing tests
-- Never disable tests to pass CI
-- Never bypass lint/type failures without explanation
-- Never merge broken builds
-- Surface blockers clearly
-
-## Agent Constraints
-
-- Prefer minimal diffs
-- Preserve existing architecture unless intentionally changing it
-- Reuse existing patterns
-- Avoid unnecessary dependencies
-- Avoid rewriting working code without reason
-- Keep changes reviewable
-
-## Enforcement
-
-- Pre-commit enabled
-- CI via GitHub Actions
-- All checks must pass before merge Project Info
-
+- Conventional prefixes, as in history: `post:`, `fix:`, `chore:`, `build:`, `docs:`.
+- Imperative subject, 72 chars max. Small atomic commits.
+- Never push to `main` directly.
