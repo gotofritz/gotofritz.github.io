@@ -2,6 +2,8 @@
 
 Personal blog, built with [Hugo](https://gohugo.io/) and a customised copy of the [Hugo Bear Blog](https://github.com/janraasch/hugo-bearblog) theme (in `themes/hugo-bearblog`). Deployed to GitHub Pages on every push to `main`.
 
+The posts are written entirely by a human, but I use LLMs for the tedious admin tasks
+
 ## Usage
 
 Run `make` to list all commands. The common ones:
