@@ -28,7 +28,7 @@ DESC_AWK = '/^---$$/ { fm++; next }; \
 # Default post: the most recent one (folders sort by date prefix).
 POST ?= $(patsubst %/,%,$(lastword $(sort $(wildcard content/blog/*/))))
 
-.PHONY: help serve build check tags post til image pr mastodon
+.PHONY: help serve build check tags post til image pr mastodon publish
 
 help: ## List all commands
 	@grep -E '^[a-z-]+( [a-z-]+)*:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-12s %s\n", $$1, $$2}'
@@ -125,3 +125,25 @@ mastodon: ## Toot a post (TEXT defaults to its description) and add the toot lin
 	mv "$$f.tmp" "$$f"
 	@[[ -n "$(DRY_RUN)" ]] || { $(MAKE) --no-print-directory pr POST="$(POST)" BRANCH="chore-add-mastodon-link-$(notdir $(POST))" MSG="chore: add mastodon link" \
 	  && gh pr merge --auto --squash --delete-branch; }
+
+publish: ## Publish a draft via an auto-merge PR, wait until it is live, then toot it: make publish [POST=dir] [TEXT="..."] [WAIT=900]
+	@set -euo pipefail; \
+	f="$(POST)/index.md"; \
+	[[ -f "$$f" ]] || { echo "no such post: $(POST)"; exit 1; }; \
+	if grep -q '^draft: *true' "$$f"; then \
+	  sed 's/^draft: *true/draft: false/' "$$f" > "$$f.tmp"; mv "$$f.tmp" "$$f"; \
+	  ! $(HUGO) list future | grep -qF "$$f," || { git checkout -- "$$f"; echo "$(POST) is dated in the future, Hugo won't build it yet"; exit 1; }; \
+	  $(MAKE) --no-print-directory pr POST="$(POST)" BRANCH="publish-$(notdir $(POST))" MSG="post: publish $(notdir $(POST))"; \
+	  gh pr merge --auto --squash --delete-branch; \
+	  git switch main; \
+	else \
+	  echo "$(POST) is already published, skipping the PR"; \
+	fi; \
+	link=$$(HUGO_BASEURL=$(SITE) $(HUGO) list all | grep -F "$$f," | grep -oE '$(SITE)[^,]*'); \
+	wait=$(or $(WAIT),900); end=$$((SECONDS + wait)); \
+	until curl -fsSo /dev/null "$$link" 2>/dev/null; do \
+	  (( SECONDS < end )) || { echo "$$link not live after $${wait}s, run make mastodon once it is"; exit 1; }; \
+	  echo "waiting for $$link"; sleep 30; \
+	done; \
+	git pull --ff-only; \
+	$(MAKE) --no-print-directory mastodon POST="$(POST)"
