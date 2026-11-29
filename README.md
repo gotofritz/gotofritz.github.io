@@ -16,7 +16,9 @@ make post TITLE="Your Blog Post Title"   # long-form post, with a random feature
 make til TITLE="Your TIL"                # TIL: titled "TIL: ...", frontmatter and intro only
 make image POST=content/blog/<dir>       # regenerate the feature image
 make tags                                # existing tags, most used first
+make drafts                              # draft posts, newest first
 make pr                                  # commit the latest post and open a PR
+make publish [TEXT="..."]                # set draft: false via an auto-merge PR, wait until live, then make mastodon
 make mastodon DRY_RUN=1                  # preview the toot for the latest post
 make mastodon [TEXT="..."]               # toot it, add the toot link to the post and republish
 make mastodon URL=https://hachyderm.io/@gotofritz/123   # already tooted: just add the link
@@ -34,7 +36,7 @@ The toot is `TEXT` (default: the post's description), the post's link, then `#bl
 4. Paste it as `MASTODON_TOKEN` in `.env`. `MASTODON_INSTANCE` defaults to `hachyderm.io`. Exported env vars work too.
 5. Check with `make mastodon DRY_RUN=1`.
 
-Requirements: `hugo` (extended), `ffmpeg`, ImageMagick, `gh` for `pr` and `mastodon`, and `curl` and `jq` for `mastodon`. `make mastodon` enables auto-merge on its PR, which needs the repo settings in [`infra/github`](infra/github/README.md) applied.
+Requirements: `hugo` (extended), `ffmpeg`, ImageMagick, `gh` for `pr`, `publish` and `mastodon`, and `curl` and `jq` for `mastodon`. `make publish` and `make mastodon` enable auto-merge on their PRs, which needs the repo settings in [`infra/github`](infra/github/README.md) applied.
 
 ## Thanks
 
