@@ -24,7 +24,7 @@ make mastodon URL=https://hachyderm.io/@gotofritz/123   # already tooted: just a
 
 Posts are page bundles in `content/blog/YYYY-MM-DD-slug/`. The feature image is a glitched frame from a random video in `~/.yarkie/videos` (override with `VIDEOS=...` or `VIDEO=file.mp4`). With no videos available it glitches a random generated pattern instead.
 
-The toot is `TEXT` (default: the post's description), the post's link, then `#blog #gotofritz` and one hashtag per post tag (spaces and hyphens removed). Drafts are refused.
+The toot is `TEXT` (default: the post's description), the post's link, then `#blog #gotofritz` and one camelCase hashtag per post tag (`coding agents` becomes `#codingAgents`). Drafts are refused.
 
 To toot, create an access token on your instance under Preferences > Development > New application, with the `write:statuses` scope. Put it in `.env` (gitignored), or export it:
 

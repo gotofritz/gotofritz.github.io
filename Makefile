@@ -109,7 +109,9 @@ mastodon: ## Toot a post (TEXT defaults to its description) and add the toot lin
 	  row=$$(HUGO_BASEURL=$(SITE) $(HUGO) list all | grep -F "$$f,"); \
 	  [[ $$row != *,true,http* ]] || { echo "$(POST) is a draft, publish it first"; exit 1; }; \
 	  link=$$(grep -oE '$(SITE)[^,]*' <<<"$$row"); \
-	  tags=$$(awk $(TAGS_AWK) "$$f" | tr -cd '[:alnum:]_\n' | sed '/^$$/d; s/^/#/' | paste -sd ' ' -); \
+	  tags=$$(awk $(TAGS_AWK) "$$f" | awk '{ n = split($$0, w, /[^[:alnum:]_]+/); s = ""; \
+	    for (i = 1; i <= n; i++) if (w[i] != "") s = s (s == "" ? w[i] : toupper(substr(w[i], 1, 1)) substr(w[i], 2)); \
+	    if (s != "") print "#" s }' | paste -sd ' ' -); \
 	  status=$$(printf '%s\n\n%s\n\n#blog #gotofritz %s' "$$text" "$$link" "$$tags"); \
 	  if [[ -n "$(DRY_RUN)" ]]; then printf '%s\n' "$$status"; exit 0; fi; \
 	  [[ ! -f .env ]] || source .env; \
