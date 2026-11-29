@@ -1,0 +1,1 @@
+repositories = ["gotofritz.github.io"]
