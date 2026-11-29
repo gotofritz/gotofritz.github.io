@@ -17,12 +17,24 @@ make til TITLE="Your TIL"                # TIL: titled "TIL: ...", frontmatter a
 make image POST=content/blog/<dir>       # regenerate the feature image
 make tags                                # existing tags, most used first
 make pr                                  # commit the latest post and open a PR
-make mastodon URL=https://hachyderm.io/@gotofritz/123   # add the Mastodon link and republish
+make mastodon DRY_RUN=1                  # preview the toot for the latest post
+make mastodon [TEXT="..."]               # toot it, add the toot link to the post and republish
+make mastodon URL=https://hachyderm.io/@gotofritz/123   # already tooted: just add the link
 ```
 
 Posts are page bundles in `content/blog/YYYY-MM-DD-slug/`. The feature image is a glitched frame from a random video in `~/.yarkie/videos` (override with `VIDEOS=...` or `VIDEO=file.mp4`). With no videos available it glitches a random generated pattern instead.
 
-Requirements: `hugo` (extended), `ffmpeg`, ImageMagick, and `gh` for `pr` and `mastodon`. `make mastodon` enables auto-merge on its PR, which needs the repo settings in [`infra/github`](infra/github/README.md) applied.
+The toot is `TEXT` (default: the post's description), the post's link, then `#blog #gotofritz` and one camelCase hashtag per post tag (`coding agents` becomes `#codingAgents`). Drafts are refused.
+
+### Mastodon setup
+
+1. Install `jq` (`brew install jq`). `make mastodon` uses it, with `curl`, to read the toot link.
+2. Copy the template: `cp .env_template .env`. `.env` is gitignored, never commit it.
+3. Get a token: on your instance go to Preferences > Development > New application (on hachyderm: <https://hachyderm.io/settings/applications/new>). Give it the `write:statuses` scope only, save, open the app and copy "Your access token".
+4. Paste it as `MASTODON_TOKEN` in `.env`. `MASTODON_INSTANCE` defaults to `hachyderm.io`. Exported env vars work too.
+5. Check with `make mastodon DRY_RUN=1`.
+
+Requirements: `hugo` (extended), `ffmpeg`, ImageMagick, `gh` for `pr` and `mastodon`, and `curl` and `jq` for `mastodon`. `make mastodon` enables auto-merge on its PR, which needs the repo settings in [`infra/github`](infra/github/README.md) applied.
 
 ## Thanks
 
