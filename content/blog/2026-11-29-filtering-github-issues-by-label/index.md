@@ -1,14 +1,28 @@
 ---
-title: "Filtering GitHub Issues by Label"
+title: "TIL: Filtering GitHub Issues by Label"
 date: "2026-11-29T13:37:54Z"
 draft: true
 
 description: |-
-  Three label filters for the GitHub issues search box:
+  The search modifiers for github issues are not well documented. I dug around
+  and finally found out how to search for issues with no labels, and how -and and
+  -or searches work
 
-  - `is:issue no:label` finds issues with no label at all.
-  - `is:issue -label:not-this label:this-label label:and-this` combines filters with AND: issues with both `this-label` and `and-this`, but not `not-this`.
-  - `is:issue label:either-this-label,or-that-one` uses a comma for OR: issues with either label.
-
-tags: ["tips", "github"]
+tags: ["til", "github"]
 ---
+
+## Find issues with no label at all
+
+`is:issue no:label`
+
+## Find issue with labels "this-label" but not "not-that-label"
+
+`is:issue label:this-label -label:not-that-label`
+
+## Find issues with labels "this-label" and "that-label"
+
+`is:issue label:this-label -label:and-that-label`
+
+## Find issues with labels "either-this-label" or "or-that-one" or "or-all-of-them"
+
+`is:issue label:either-this-label,or-that-one,or-all-of-them`
