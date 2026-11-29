@@ -28,7 +28,7 @@ DESC_AWK = '/^---$$/ { fm++; next }; \
 # Default post: the most recent one (folders sort by date prefix).
 POST ?= $(patsubst %/,%,$(lastword $(sort $(wildcard content/blog/*/))))
 
-.PHONY: help serve build check tags post til image pr mastodon publish
+.PHONY: help serve build check tags drafts post til image pr mastodon publish
 
 help: ## List all commands
 	@grep -E '^[a-z-]+( [a-z-]+)*:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-12s %s\n", $$1, $$2}'
@@ -51,6 +51,11 @@ check: ## Check posts are date-prefixed, dated and have a feature image
 
 tags: ## List existing tags by use, to reuse them
 	@awk $(TAGS_AWK) content/blog/*/index.md | sort | uniq -c | sort -rn
+
+drafts: ## List draft posts, newest first
+	@awk 'FNR == 1 { fm = 0; d = ""; dr = 0 }; /^---$$/ { if (++fm == 2 && dr) print d, FILENAME; next }; \
+	  fm != 1 { next }; /^draft: *true/ { dr = 1 }; /^date:/ { d = $$2; gsub(/"/, "", d); d = substr(d, 1, 10) }' \
+	  content/blog/*/index.md | sort -r | sed 's|/index.md$$||'
 
 post til: ## New long-form post / TIL post with random image: make post TITLE="..."
 	@set -euo pipefail; \

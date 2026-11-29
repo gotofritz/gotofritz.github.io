@@ -16,6 +16,7 @@ make post TITLE="Your Blog Post Title"   # long-form post, with a random feature
 make til TITLE="Your TIL"                # TIL: titled "TIL: ...", frontmatter and intro only
 make image POST=content/blog/<dir>       # regenerate the feature image
 make tags                                # existing tags, most used first
+make drafts                              # draft posts, newest first
 make pr                                  # commit the latest post and open a PR
 make publish [TEXT="..."]                # set draft: false via an auto-merge PR, wait until live, then make mastodon
 make mastodon DRY_RUN=1                  # preview the toot for the latest post
