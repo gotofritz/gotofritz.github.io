@@ -10,7 +10,7 @@ export TITLE
 # Default post: the most recent one (folders sort by date prefix).
 POST ?= $(patsubst %/,%,$(lastword $(sort $(wildcard content/blog/*/))))
 
-.PHONY: help serve build check tags post tip image pr mastodon
+.PHONY: help serve build check tags post til image pr mastodon
 
 help: ## List all commands
 	@grep -E '^[a-z-]+( [a-z-]+)*:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-12s %s\n", $$1, $$2}'
@@ -40,7 +40,7 @@ tags: ## List existing tags by use, to reuse them
 	       n = split(l, t, ","); for (i = 1; i <= n; i++) { gsub(/^[ \t]+|[ \t]+$$/, "", t[i]); if (t[i] != "") print t[i] } }' \
 	  content/blog/*/index.md | sort | uniq -c | sort -rn
 
-post tip: ## New long-form post / quick tip with random image: make post TITLE="..."
+post til: ## New long-form post / TIL post with random image: make post TITLE="..."
 	@set -euo pipefail; \
 	[[ -n "$${TITLE:-}" ]] || { echo 'usage: make $@ TITLE="..."'; exit 1; }; \
 	slug=$$(printf '%s' "$$TITLE" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g; s/^-+|-+$$//g'); \

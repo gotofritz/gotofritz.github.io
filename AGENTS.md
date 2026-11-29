@@ -14,10 +14,10 @@ Caveman never applies to post text: write those in normal prose. Other vendored 
 ## Posts
 
 - One post per PR. Do not mix posts with other changes.
-- Create posts with `make post TITLE="..."` (long form) or `make tip TITLE="..."` (quick tip). Never by hand.
+- Create posts with `make post TITLE="..."` (long form) or `make til TITLE="..."` (TIL, today I learned; titled "TIL: <TITLE>"). Never by hand.
 - Every post is a dated page bundle, `content/blog/YYYY-MM-DD-slug/index.md`, with a `date:` and a random `feature.png`. The make targets do all three. `make image` regenerates the image.
 - Long form: a `description` intro, then `## TL;DR` and short `##` sections.
-- Quick tip: frontmatter only. The `description` is the whole tip; no body.
+- TIL: frontmatter only. The `description` is the whole TIL; no body. Tag `til`.
 - You are seeding, not finishing. Write short, plain sentences and bullet points. The author rewrites the post. Leave `draft: true`.
 - Reuse tags. Run `make tags` and pick from the list; lowercase. Add a new tag only if nothing fits.
 - Do not add `mastodon:` yourself. The author runs `make mastodon URL=...` after tooting.
