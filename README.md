@@ -26,12 +26,13 @@ Posts are page bundles in `content/blog/YYYY-MM-DD-slug/`. The feature image is 
 
 The toot is `TEXT` (default: the post's description), the post's link, then `#blog #gotofritz` and one camelCase hashtag per post tag (`coding agents` becomes `#codingAgents`). Drafts are refused.
 
-To toot, create an access token on your instance under Preferences > Development > New application, with the `write:statuses` scope. Put it in `.env` (gitignored), or export it:
+### Mastodon setup
 
-```bash
-MASTODON_TOKEN=...
-MASTODON_INSTANCE=hachyderm.io   # optional, this is the default
-```
+1. Install `jq` (`brew install jq`). `make mastodon` uses it, with `curl`, to read the toot link.
+2. Copy the template: `cp .env_template .env`. `.env` is gitignored, never commit it.
+3. Get a token: on your instance go to Preferences > Development > New application (on hachyderm: <https://hachyderm.io/settings/applications/new>). Give it the `write:statuses` scope only, save, open the app and copy "Your access token".
+4. Paste it as `MASTODON_TOKEN` in `.env`. `MASTODON_INSTANCE` defaults to `hachyderm.io`. Exported env vars work too.
+5. Check with `make mastodon DRY_RUN=1`.
 
 Requirements: `hugo` (extended), `ffmpeg`, ImageMagick, `gh` for `pr` and `mastodon`, and `curl` and `jq` for `mastodon`. `make mastodon` enables auto-merge on its PR, which needs the repo settings in [`infra/github`](infra/github/README.md) applied.
 
