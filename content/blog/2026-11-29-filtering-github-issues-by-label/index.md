@@ -1,7 +1,7 @@
 ---
 title: "TIL: Filtering GitHub Issues by Label"
 date: "2026-11-29T13:37:54Z"
-draft: true
+draft: false
 
 description: |-
   The search modifiers for github issues are not well documented. I dug around
