@@ -8,6 +8,8 @@ MAGICK := $(shell command -v magick || echo convert)
 VIDEOS ?= $(HOME)/.yarkie/videos
 export TITLE TEXT
 SITE := https://gotofritz.net/
+# Auto-merge fails on a PR that is already mergeable ("clean status"), so merge it directly then.
+MERGE_PR = { gh pr merge --auto --squash --delete-branch || gh pr merge --squash --delete-branch; }
 # Prints the frontmatter tags of the files given, one per line, lowercased.
 TAGS_AWK = 'FNR == 1 { fm = 0; on = 0 }; \
   /^---$$/ { fm++; next }; \
@@ -131,7 +133,7 @@ mastodon: ## Toot a post (TEXT defaults to its description) and add the toot lin
 	awk -v url="$$url" 'n == 1 && /^mastodon:/ { next } /^---$$/ && ++n == 2 { print "mastodon: " url } { print }' "$$f" > "$$f.tmp"; \
 	mv "$$f.tmp" "$$f"
 	@[[ -n "$(DRY_RUN)" ]] || { $(MAKE) --no-print-directory pr POST="$(POST)" BRANCH="chore-add-mastodon-link-$(notdir $(POST))" MSG="chore: add mastodon link" \
-	  && gh pr merge --auto --squash --delete-branch; }
+	  && $(MERGE_PR); }
 
 publish: ## Make sure a post is published on main via an auto-merge PR, wait until it is live, then toot it: make publish [POST=dir] [TEXT="..."] [WAIT=900]
 	@set -euo pipefail; \
@@ -143,7 +145,7 @@ publish: ## Make sure a post is published on main via an auto-merge PR, wait unt
 	if [[ -n "$$(git status --porcelain -- "$(POST)")" ]] || ! git show "origin/main:$$f" 2>/dev/null | grep -q '^draft: *false'; then \
 	  ! $(HUGO) list future | grep -qF "$$f," || { echo "$(POST) is dated in the future, Hugo won't build it yet"; exit 1; }; \
 	  $(MAKE) --no-print-directory pr POST="$(POST)" BRANCH="publish-$(notdir $(POST))" MSG="post: publish $(notdir $(POST))"; \
-	  gh pr merge --auto --squash --delete-branch; \
+	  $(MERGE_PR); \
 	else \
 	  echo "$(POST) is already published on main, skipping the PR"; \
 	fi; \
