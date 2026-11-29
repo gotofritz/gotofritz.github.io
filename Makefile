@@ -25,8 +25,8 @@ DESC_AWK = '/^---$$/ { fm++; next }; \
   END { while (match(d, /\[[^]]*\]\([^)]*\)/)) { m = substr(d, RSTART, RLENGTH); \
           d = substr(d, 1, RSTART - 1) substr(m, 2, index(m, "](") - 2) substr(d, RSTART + RLENGTH) }; \
         print d }'
-# Default post: the most recent one (folders sort by date prefix).
-POST ?= $(patsubst %/,%,$(lastword $(sort $(wildcard content/blog/*/))))
+# Default post: the one with the newest frontmatter date (folder names tie on same-day posts).
+POST ?= $(shell awk 'FNR == 1 { fm = 0 } /^---$$/ { fm++; next } fm == 1 && /^date:/ { d = $$2; gsub(/"/, "", d); print d, FILENAME; nextfile }' content/blog/*/index.md | sort | tail -n 1 | sed 's|^[^ ]* ||; s|/index.md$$||')
 
 .PHONY: help serve build check tags drafts post til image pr mastodon publish
 
@@ -99,7 +99,7 @@ pr: ## Commit one post and open a PR for it: make pr [POST=dir] [MSG=...]
 	@set -euo pipefail; \
 	[[ "$$(git branch --show-current)" != main ]] || git switch -c "$(or $(BRANCH),post-$(notdir $(POST)))"; \
 	git add "$(POST)"; \
-	git commit -m "$(or $(MSG),post: $(notdir $(POST)))"; \
+	git diff --cached --quiet || git commit -m "$(or $(MSG),post: $(notdir $(POST)))"; \
 	git push -u origin HEAD; \
 	gh pr view >/dev/null 2>&1 || gh pr create --fill
 
@@ -107,6 +107,8 @@ mastodon: ## Toot a post (TEXT defaults to its description) and add the toot lin
 	@set -euo pipefail; \
 	f="$(POST)/index.md"; \
 	[[ -f "$$f" ]] || { echo "no such post: $(POST)"; exit 1; }; \
+	! grep -q '^mastodon:' "$$f" || { echo "$(POST) already has a mastodon link. If it is wrong, delete the line by hand and rerun"; exit 1; }; \
+	[[ -n "$(DRY_RUN)" || "$$(git branch --show-current)" == main ]] || { echo 'switch to main first, so the link gets its own PR'; exit 1; }; \
 	url="$(URL)"; \
 	if [[ -z "$$url" ]]; then \
 	  text=$${TEXT:-$$(awk $(DESC_AWK) "$$f")}; \
@@ -131,22 +133,24 @@ mastodon: ## Toot a post (TEXT defaults to its description) and add the toot lin
 	@[[ -n "$(DRY_RUN)" ]] || { $(MAKE) --no-print-directory pr POST="$(POST)" BRANCH="chore-add-mastodon-link-$(notdir $(POST))" MSG="chore: add mastodon link" \
 	  && gh pr merge --auto --squash --delete-branch; }
 
-publish: ## Publish a draft via an auto-merge PR, wait until it is live, then toot it: make publish [POST=dir] [TEXT="..."] [WAIT=900]
+publish: ## Make sure a post is published on main via an auto-merge PR, wait until it is live, then toot it: make publish [POST=dir] [TEXT="..."] [WAIT=900]
 	@set -euo pipefail; \
 	f="$(POST)/index.md"; \
 	[[ -f "$$f" ]] || { echo "no such post: $(POST)"; exit 1; }; \
-	if grep -q '^draft: *true' "$$f"; then \
-	  sed 's/^draft: *true/draft: false/' "$$f" > "$$f.tmp"; mv "$$f.tmp" "$$f"; \
-	  ! $(HUGO) list future | grep -qF "$$f," || { git checkout -- "$$f"; echo "$(POST) is dated in the future, Hugo won't build it yet"; exit 1; }; \
+	echo "publishing $(POST)"; \
+	sed 's/^draft: *true/draft: false/' "$$f" > "$$f.tmp"; mv "$$f.tmp" "$$f"; \
+	git fetch -q origin main; \
+	if [[ -n "$$(git status --porcelain -- "$(POST)")" ]] || ! git show "origin/main:$$f" 2>/dev/null | grep -q '^draft: *false'; then \
+	  ! $(HUGO) list future | grep -qF "$$f," || { echo "$(POST) is dated in the future, Hugo won't build it yet"; exit 1; }; \
 	  $(MAKE) --no-print-directory pr POST="$(POST)" BRANCH="publish-$(notdir $(POST))" MSG="post: publish $(notdir $(POST))"; \
 	  gh pr merge --auto --squash --delete-branch; \
-	  git switch main; \
 	else \
-	  echo "$(POST) is already published, skipping the PR"; \
+	  echo "$(POST) is already published on main, skipping the PR"; \
 	fi; \
+	git switch main; \
 	link=$$(HUGO_BASEURL=$(SITE) $(HUGO) list all | grep -F "$$f," | grep -oE '$(SITE)[^,]*'); \
 	wait=$(or $(WAIT),900); end=$$((SECONDS + wait)); \
-	until curl -fsSo /dev/null "$$link" 2>/dev/null; do \
+	until curl -fsSo /dev/null "$$link" 2>/dev/null && git fetch -q origin main && git show "origin/main:$$f" | grep -q "^draft: *false"; do \
 	  (( SECONDS < end )) || { echo "$$link not live after $${wait}s, run make mastodon once it is"; exit 1; }; \
 	  echo "waiting for $$link"; sleep 30; \
 	done; \
