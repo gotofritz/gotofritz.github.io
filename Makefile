@@ -7,7 +7,7 @@ HUGO ?= hugo
 MAGICK := $(shell command -v magick || echo convert)
 VIDEOS ?= $(HOME)/.yarkie/videos
 export TITLE TEXT
-SITE := https://gotofritz.github.io/
+SITE := https://gotofritz.net/
 # Prints the frontmatter tags of the files given, one per line, lowercased.
 TAGS_AWK = 'FNR == 1 { fm = 0; on = 0 }; \
   /^---$$/ { fm++; next }; \
