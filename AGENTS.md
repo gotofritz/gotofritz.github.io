@@ -30,6 +30,8 @@ Caveman never applies to post text: write those in normal prose. Other vendored 
 
 ## Commits and PRs
 
-- Conventional prefixes, as in history: `post:`, `fix:`, `chore:`, `build:`, `docs:`.
+- Commit messages and PR titles use Conventional Commits (`type: subject`), as in history: `post:`, `fix:`, `feat:`, `chore:`, `build:`, `ci:`, `docs:`, `refactor:`. PRs are squash-merged, so the PR title becomes the commit on `main`.
 - Imperative subject, 72 chars max. Small atomic commits.
+- Branch names: `[<issue>-]<type>-<slugified description>`, using the same types. E.g. `72-feat-add-the-post-about-bees`, or `fix-the-post-about-dolphins` with no issue. `make pr` names post branches `post-<post folder>`.
+- At session start, ask the user which branch to work on, and never use a platform-assigned branch such as `claude/...` (a SessionStart hook in `.claude/settings.json` repeats this).
 - Never push to `main` directly.

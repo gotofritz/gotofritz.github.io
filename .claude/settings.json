@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo 'IMPORTANT: Before any work, ask the user which git branch to work on. Do not use the session-start branch (e.g. claude/...). For new work, suggest a name following AGENTS.md: [<issue>-]<type>-<slugified description>, e.g. 72-feat-add-the-post-about-bees. Wait for the answer, then check out that branch and push only to it.'"
+          }
+        ]
+      }
+    ]
+  }
+}

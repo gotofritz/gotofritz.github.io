@@ -23,3 +23,8 @@ node_modules
 .vscode/*
 !.vscode/launch.json
 .env
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*

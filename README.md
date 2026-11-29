@@ -20,7 +20,7 @@ make mastodon URL=https://hachyderm.io/@gotofritz/123   # add the Mastodon link 
 
 Posts are page bundles in `content/blog/YYYY-MM-DD-slug/`. The feature image is a glitched frame from a random video in `~/.yarkie/videos` (override with `VIDEOS=...` or `VIDEO=file.mp4`). With no videos available it glitches a random generated pattern instead.
 
-Requirements: `hugo` (extended), `ffmpeg`, ImageMagick, and `gh` for `pr` and `mastodon`. `make mastodon` enables auto-merge on its PR, so "Allow auto-merge" must be on in the repo settings.
+Requirements: `hugo` (extended), `ffmpeg`, ImageMagick, and `gh` for `pr` and `mastodon`. `make mastodon` enables auto-merge on its PR, which needs the repo settings in [`infra/github`](infra/github/README.md) applied.
 
 ## Thanks
 
