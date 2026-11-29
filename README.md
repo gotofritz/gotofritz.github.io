@@ -17,12 +17,23 @@ make til TITLE="Your TIL"                # TIL: titled "TIL: ...", frontmatter a
 make image POST=content/blog/<dir>       # regenerate the feature image
 make tags                                # existing tags, most used first
 make pr                                  # commit the latest post and open a PR
-make mastodon URL=https://hachyderm.io/@gotofritz/123   # add the Mastodon link and republish
+make mastodon DRY_RUN=1                  # preview the toot for the latest post
+make mastodon [TEXT="..."]               # toot it, add the toot link to the post and republish
+make mastodon URL=https://hachyderm.io/@gotofritz/123   # already tooted: just add the link
 ```
 
 Posts are page bundles in `content/blog/YYYY-MM-DD-slug/`. The feature image is a glitched frame from a random video in `~/.yarkie/videos` (override with `VIDEOS=...` or `VIDEO=file.mp4`). With no videos available it glitches a random generated pattern instead.
 
-Requirements: `hugo` (extended), `ffmpeg`, ImageMagick, and `gh` for `pr` and `mastodon`. `make mastodon` enables auto-merge on its PR, which needs the repo settings in [`infra/github`](infra/github/README.md) applied.
+The toot is `TEXT` (default: the post's description), the post's link, then `#blog #gotofritz` and one hashtag per post tag (spaces and hyphens removed). Drafts are refused.
+
+To toot, create an access token on your instance under Preferences > Development > New application, with the `write:statuses` scope. Put it in `.env` (gitignored), or export it:
+
+```bash
+MASTODON_TOKEN=...
+MASTODON_INSTANCE=hachyderm.io   # optional, this is the default
+```
+
+Requirements: `hugo` (extended), `ffmpeg`, ImageMagick, `gh` for `pr` and `mastodon`, and `curl` and `jq` for `mastodon`. `make mastodon` enables auto-merge on its PR, which needs the repo settings in [`infra/github`](infra/github/README.md) applied.
 
 ## Thanks
 

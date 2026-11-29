@@ -6,7 +6,25 @@ SHELL := /bin/bash
 HUGO ?= hugo
 MAGICK := $(shell command -v magick || echo convert)
 VIDEOS ?= $(HOME)/.yarkie/videos
-export TITLE
+export TITLE TEXT
+SITE := https://gotofritz.github.io/
+# Prints the frontmatter tags of the files given, one per line, lowercased.
+TAGS_AWK = 'FNR == 1 { fm = 0; on = 0 }; \
+  /^---$$/ { fm++; next }; \
+  fm != 1 { next }; \
+  /^[a-z_]+:/ { on = /^tags:/ }; \
+  on { l = tolower($$0); sub(/^[ \t]*-[ \t]+/, "", l); sub(/^tags:/, "", l); gsub(/[]["]/, "", l); \
+       n = split(l, t, ","); for (i = 1; i <= n; i++) { gsub(/^[ \t]+|[ \t]+$$/, "", t[i]); if (t[i] != "") print t[i] } }'
+# Prints a post's frontmatter description on one line, markdown links reduced to their text.
+DESC_AWK = '/^---$$/ { fm++; next }; \
+  fm != 1 { next }; \
+  blk && (/^[ \t]/ || /^$$/) { sub(/^[ \t]+/, ""); if ($$0 != "") d = d (d == "" ? "" : " ") $$0; next }; \
+  { blk = 0 }; \
+  /^description:/ { v = $$0; sub(/^description:[ \t]*/, "", v); \
+    if (v ~ /^[|>][-+]?$$/) blk = 1; else { gsub(/^["\047]|["\047]$$/, "", v); d = v } }; \
+  END { while (match(d, /\[[^]]*\]\([^)]*\)/)) { m = substr(d, RSTART, RLENGTH); \
+          d = substr(d, 1, RSTART - 1) substr(m, 2, index(m, "](") - 2) substr(d, RSTART + RLENGTH) }; \
+        print d }'
 # Default post: the most recent one (folders sort by date prefix).
 POST ?= $(patsubst %/,%,$(lastword $(sort $(wildcard content/blog/*/))))
 
@@ -32,13 +50,7 @@ check: ## Check posts are date-prefixed, dated and have a feature image
 	exit $$fail
 
 tags: ## List existing tags by use, to reuse them
-	@awk 'FNR == 1 { fm = 0; on = 0 }; \
-	  /^---$$/ { fm++; next }; \
-	  fm != 1 { next }; \
-	  /^[a-z_]+:/ { on = /^tags:/ }; \
-	  on { l = tolower($$0); sub(/^[ \t]*-[ \t]+/, "", l); sub(/^tags:/, "", l); gsub(/[]["]/, "", l); \
-	       n = split(l, t, ","); for (i = 1; i <= n; i++) { gsub(/^[ \t]+|[ \t]+$$/, "", t[i]); if (t[i] != "") print t[i] } }' \
-	  content/blog/*/index.md | sort | uniq -c | sort -rn
+	@awk $(TAGS_AWK) content/blog/*/index.md | sort | uniq -c | sort -rn
 
 post til: ## New long-form post / TIL post with random image: make post TITLE="..."
 	@set -euo pipefail; \
@@ -86,11 +98,28 @@ pr: ## Commit one post and open a PR for it: make pr [POST=dir] [MSG=...]
 	git push -u origin HEAD; \
 	gh pr view >/dev/null 2>&1 || gh pr create --fill
 
-mastodon: ## Add the Mastodon link to a post and republish it: make mastodon URL=... [POST=dir]
+mastodon: ## Toot a post (TEXT defaults to its description) and add the toot link: make mastodon [TEXT="..."] [POST=dir] [DRY_RUN=1], or URL=... to skip tooting
 	@set -euo pipefail; \
-	[[ -n "$(URL)" ]] || { echo 'usage: make mastodon URL=https://... [POST=dir]'; exit 1; }; \
 	f="$(POST)/index.md"; \
-	awk -v url="$(URL)" 'n == 1 && /^mastodon:/ { next } /^---$$/ && ++n == 2 { print "mastodon: " url } { print }' "$$f" > "$$f.tmp"; \
+	[[ -f "$$f" ]] || { echo "no such post: $(POST)"; exit 1; }; \
+	url="$(URL)"; \
+	if [[ -z "$$url" ]]; then \
+	  text=$${TEXT:-$$(awk $(DESC_AWK) "$$f")}; \
+	  [[ -n "$$text" ]] || { echo "$(POST) has no description, pass TEXT=..."; exit 1; }; \
+	  row=$$(HUGO_BASEURL=$(SITE) $(HUGO) list all | grep -F "$$f,"); \
+	  [[ $$row != *,true,http* ]] || { echo "$(POST) is a draft, publish it first"; exit 1; }; \
+	  link=$$(grep -oE '$(SITE)[^,]*' <<<"$$row"); \
+	  tags=$$(awk $(TAGS_AWK) "$$f" | tr -cd '[:alnum:]_\n' | sed '/^$$/d; s/^/#/' | paste -sd ' ' -); \
+	  status=$$(printf '%s\n\n%s\n\n#blog #gotofritz %s' "$$text" "$$link" "$$tags"); \
+	  if [[ -n "$(DRY_RUN)" ]]; then printf '%s\n' "$$status"; exit 0; fi; \
+	  [[ ! -f .env ]] || source .env; \
+	  [[ -n "$${MASTODON_TOKEN:-}" ]] || { echo 'set MASTODON_TOKEN in the environment or in .env, see README'; exit 1; }; \
+	  resp=$$(curl -sS --fail-with-body -H "Authorization: Bearer $$MASTODON_TOKEN" --form-string "status=$$status" \
+	    "https://$${MASTODON_INSTANCE:-hachyderm.io}/api/v1/statuses") || { echo "toot failed: $$resp"; exit 1; }; \
+	  url=$$(jq -r .url <<<"$$resp"); \
+	  echo "tooted $$url"; \
+	fi; \
+	awk -v url="$$url" 'n == 1 && /^mastodon:/ { next } /^---$$/ && ++n == 2 { print "mastodon: " url } { print }' "$$f" > "$$f.tmp"; \
 	mv "$$f.tmp" "$$f"
-	@$(MAKE) --no-print-directory pr POST="$(POST)" BRANCH="chore-add-mastodon-link-$(notdir $(POST))" MSG="chore: add mastodon link"
-	@gh pr merge --auto --squash --delete-branch
+	@[[ -n "$(DRY_RUN)" ]] || { $(MAKE) --no-print-directory pr POST="$(POST)" BRANCH="chore-add-mastodon-link-$(notdir $(POST))" MSG="chore: add mastodon link" \
+	  && gh pr merge --auto --squash --delete-branch; }

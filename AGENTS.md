@@ -20,7 +20,7 @@ Caveman never applies to post text: write those in normal prose. Other vendored 
 - TIL: frontmatter only. The `description` is the whole TIL; no body. Tag `til`.
 - You are seeding, not finishing. Write short, plain sentences and bullet points. The author rewrites the post. Leave `draft: true`.
 - Reuse tags. Run `make tags` and pick from the list; lowercase. Add a new tag only if nothing fits.
-- Do not add `mastodon:` yourself. The author runs `make mastodon URL=...` after tooting.
+- Do not add `mastodon:` yourself. The author runs `make mastodon`, which toots the post and adds the link. Never run it without `DRY_RUN=1`: it posts publicly. The token lives in `.env` (`MASTODON_TOKEN`); never commit it.
 
 ## Code and config
 
