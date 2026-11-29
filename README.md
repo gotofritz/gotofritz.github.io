@@ -13,7 +13,7 @@ Run `make` to list all commands. The common ones:
 ```bash
 make serve                               # dev server, drafts included
 make post TITLE="Your Blog Post Title"   # long-form post, with a random feature image
-make tip TITLE="Your Quick Tip"          # quick tip: frontmatter and intro only
+make til TITLE="Your TIL"                # TIL: titled "TIL: ...", frontmatter and intro only
 make image POST=content/blog/<dir>       # regenerate the feature image
 make tags                                # existing tags, most used first
 make pr                                  # commit the latest post and open a PR
