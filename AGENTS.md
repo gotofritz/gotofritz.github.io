@@ -18,7 +18,7 @@ Caveman never applies to post text: write those in normal prose. Other vendored 
 - Every post is a dated page bundle, `content/blog/YYYY-MM-DD-slug/index.md`, with a `date:` and a random `feature.png`. The make targets do all three. `make image` regenerates the image.
 - Long form: a `description` intro, then `## TL;DR` and short `##` sections.
 - TIL: frontmatter only. The `description` is the whole TIL; no body. Tag `til`.
-- You are seeding, not finishing. Write short, plain sentences and bullet points. The author rewrites the post. Leave `draft: true`.
+- You are seeding, not finishing. Write short, plain sentences and bullet points. The author rewrites the post. Leave `draft: true`. `make drafts` lists the drafts.
 - Reuse tags. Run `make tags` and pick from the list; lowercase. Add a new tag only if nothing fits.
 - Do not add `mastodon:` yourself. The author runs `make publish` (or `make mastodon`), which toots the post and adds the link. Never run either yourself; `make mastodon DRY_RUN=1` is fine. They post publicly. The token lives in `.env` (`MASTODON_TOKEN`); never commit it.
 
