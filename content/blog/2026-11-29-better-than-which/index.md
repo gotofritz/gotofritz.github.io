@@ -1,6 +1,6 @@
 ---
 title: "TIL: type Is Better Than which"
-date: "2026-11-30T15:20:41+01:00"
+date: "2026-11-29T15:20:41+01:00"
 draft: true
 
 description: "The `type` cli command is better than `which` or `whereis` to find where scripts live"
