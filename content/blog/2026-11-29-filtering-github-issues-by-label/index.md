@@ -9,7 +9,7 @@ description: |-
   -or searches work
 
 tags: ["til", "github"]
-mastodon: https://hachyderm.io/@gotofritz/117700523394061733
+mastodon: https://hachyderm.io/@gotofritz/117700233028298692
 ---
 
 ## Find issues with no label at all
