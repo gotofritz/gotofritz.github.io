@@ -76,6 +76,7 @@ image: ## (Re)generate a random glitch feature image: make image [POST=dir] [VID
 	ffmpeg -loglevel error -y -i "$$tmp/glitch.png" -i "$$tmp/mask.png" -filter_complex "[0][1][1]displace" -frames:v 1 "$$tmp/disp.png"; \
 	$(MAGICK) "$$tmp/disp.png" \( +clone -blur 0x5 \) "$$tmp/mask.png" -compose Blend -composite "$(POST)/feature.png"; \
 	echo "created $(POST)/feature.png"
+	open  "$(POST)/feature.png"
 
 pr: ## Commit one post and open a PR for it: make pr [POST=dir] [MSG=...]
 	@set -euo pipefail; \
