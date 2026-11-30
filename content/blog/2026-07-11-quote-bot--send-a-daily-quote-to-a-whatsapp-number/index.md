@@ -10,6 +10,9 @@ tags: ["cli","osx"]
 
 ---
 
+> ## Edit
+> The project is now archived. It worked well as a proof of concept, but since I don’t really use WhatsApp, I wasn’t seeing the messages come through unless I manually opened the app. At that point, I might as well have built a simpler app or website displaying a rotating selection of quotes.
+
 `quote-bot` is a command-line tool that:
 
 - Reads quotes from a YAML config file you curate
@@ -196,5 +199,3 @@ src/quote_bot/
 - One YAML gotcha: use `>-` not `|-` for multi-line quotes. The literal block scalar (`|-`) preserves newlines; the folded scalar (`>-`) joins them with spaces. A WhatsApp message with embedded newlines looks like a formatting mistake, so `>-` is what you want.
 
 The full source is at [github.com/gotofritz/quote-bot](https://github.com/gotofritz/quote-bot).
-
-
