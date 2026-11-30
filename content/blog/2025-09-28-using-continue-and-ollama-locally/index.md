@@ -9,6 +9,12 @@ tags: ["llm", "vscode"]
 mastodon: https://hachyderm.io/@gotofritz/115474841757576615
 ---
 
+> ## Edit
+> I stopped using Continue farily quickly after writing this blog post. It was interesting in the early days, but it didn't go anywhere, even before it was acquired by Cursor.
+>
+> I have also stopped using VSCode in favour of [helix](https://helix-editor.com/), so the whole post is pretty much obsolete.
+
+
 ## Installation
 
 The installation went as follow:

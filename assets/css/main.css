@@ -257,8 +257,9 @@ div.highlight code {
 blockquote {
   border-left: 1px solid var(--violet);
   color: var(--base03);
-  padding-left: 20px;
   font-style: italic;
+  margin-left: 0;
+  padding-left: 20px;
 }
 
 .helptext {
