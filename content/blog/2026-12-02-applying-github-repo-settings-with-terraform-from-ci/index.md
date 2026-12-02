@@ -9,6 +9,7 @@ description: |-
   how I set up terraform with github's workflows and HashiCorps's HCP
 
 tags: ["terraform", "github"]
+mastodon: https://hachyderm.io/@gotofritz/117719374270142057
 ---
 
 ## TL;DR
