@@ -54,6 +54,10 @@ check: ## Check posts are date-prefixed, dated and have a feature image
 tags: ## List existing tags by use, to reuse them
 	@awk $(TAGS_AWK) content/blog/*/index.md | sort | uniq -c | sort -rn
 
+list-posts: ## List all existing posts, newest first
+	@set -euo pipefail; fail=0; \
+	echo "Not yet implemented"
+
 drafts: ## List draft posts, newest first
 	@awk 'FNR == 1 { fm = 0; d = ""; dr = 0 }; /^---$$/ { if (++fm == 2 && dr) print d, FILENAME; next }; \
 	  fm != 1 { next }; /^draft: *true/ { dr = 1 }; /^date:/ { d = $$2; gsub(/"/, "", d); d = substr(d, 1, 10) }' \
