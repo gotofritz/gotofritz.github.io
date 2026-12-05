@@ -144,19 +144,28 @@ mastodon: ## Toot a post (TEXT defaults to its description) and add the toot lin
 	@[[ -n "$(DRY_RUN)" ]] || { $(MAKE) --no-print-directory pr POST="$(POST)" BRANCH="chore-add-mastodon-link-$(notdir $(POST))" MSG="chore: add mastodon link" \
 	  && $(MERGE_PR); }
 
-publish: ## Make sure a post is published on main via an auto-merge PR, wait until it is live, then toot it: make publish [POST=dir] [TEXT="..."] [WAIT=900]
+publish: ## Make sure a post is published on main via an auto-merge PR, wait until it is live, then toot it: make publish [POST=dir] [TEXT="..."] [WAIT=900]. A draft first gets today's date and folder prefix
 	@set -euo pipefail; \
-	f="$(POST)/index.md"; \
-	[[ -f "$$f" ]] || { echo "no such post: $(POST)"; exit 1; }; \
-	echo "publishing $(POST)"; \
+	post="$(POST)"; post=$${post%/}; f="$$post/index.md"; \
+	[[ -f "$$f" ]] || { echo "no such post: $$post"; exit 1; }; \
+	if grep -q '^draft: *true' "$$f"; then \
+	  now=$$(date +%FT%T%z | sed -E 's/([0-9]{2})$$/:\1/'); \
+	  awk -v d="$$now" 'n == 1 && /^date:/ { print "date: \"" d "\""; next } /^---$$/ { n++ } { print }' "$$f" > "$$f.tmp"; mv "$$f.tmp" "$$f"; \
+	  new=$$(dirname "$$post")/$$(date +%F)-$$(basename "$$post" | sed -E 's/^[0-9]{4}-[0-9]{2}-[0-9]{2}-//'); \
+	  if [[ "$$new" != "$$post" ]]; then \
+	    if git ls-files --error-unmatch "$$f" >/dev/null 2>&1; then git mv "$$post" "$$new"; else mv "$$post" "$$new"; fi; \
+	    echo "moved $$post to $$new"; post=$$new; f="$$post/index.md"; \
+	  fi; \
+	fi; \
+	echo "publishing $$post"; \
 	sed 's/^draft: *true/draft: false/' "$$f" > "$$f.tmp"; mv "$$f.tmp" "$$f"; \
 	git fetch -q origin main; \
-	if [[ -n "$$(git status --porcelain -- "$(POST)")" ]] || ! git show "origin/main:$$f" 2>/dev/null | grep -q '^draft: *false'; then \
-	  ! $(HUGO) list future | grep -qF "$$f," || { echo "$(POST) is dated in the future, Hugo won't build it yet"; exit 1; }; \
-	  $(MAKE) --no-print-directory pr POST="$(POST)" BRANCH="publish-$(notdir $(POST))" MSG="post: publish $(notdir $(POST))"; \
+	if [[ -n "$$(git status --porcelain -- "$$post")" ]] || ! git show "origin/main:$$f" 2>/dev/null | grep -q '^draft: *false'; then \
+	  ! $(HUGO) list future | grep -qF "$$f," || { echo "$$post is dated in the future, Hugo won't build it yet"; exit 1; }; \
+	  $(MAKE) --no-print-directory pr POST="$$post" BRANCH="publish-$$(basename "$$post")" MSG="post: publish $$(basename "$$post")"; \
 	  $(MERGE_PR); \
 	else \
-	  echo "$(POST) is already published on main, skipping the PR"; \
+	  echo "$$post is already published on main, skipping the PR"; \
 	fi; \
 	git switch main; \
 	link=$$(HUGO_BASEURL=$(SITE) $(HUGO) list all | grep -F "$$f," | grep -oE '$(SITE)[^,]*'); \
@@ -166,4 +175,4 @@ publish: ## Make sure a post is published on main via an auto-merge PR, wait unt
 	  echo "waiting for $$link"; sleep 30; \
 	done; \
 	git pull --ff-only; \
-	$(MAKE) --no-print-directory mastodon POST="$(POST)"
+	$(MAKE) --no-print-directory mastodon POST="$$post"
