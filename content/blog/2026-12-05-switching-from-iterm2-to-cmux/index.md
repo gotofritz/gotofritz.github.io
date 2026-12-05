@@ -40,7 +40,29 @@ cmux is built on Ghostty and reads the Ghostty config file. On macOS the Option 
 ❯ echo 'macos-option-as-alt = right' >> ~/.config/ghostty/config
 ```
 
-That's it. Everything else I left at the defaults.
+### A shortcut to clear notification
+
+Another customisation is the clear notification command. With [cmux one can customise notifications](https://cmux.com/docs/notifications) in many ways, and add a little icon to the workspace list
+
+```bash
+make build && cmux notification --title "Built" \
+  --body "Phew that was hard work"
+```
+
+![A screenshot of the workspace tab show a circled 1 with the text "Phew that was hard work"](./notification.png)
+
+Notifications are only cleared if you are in another workspace, and sometimes they pile up. There is both a clear notification CLI command, and a menu entry. The CLI command is a bit long to type, and the menu version doesn't have a shortcut. I could have created an alias for the CLI command, but I opted for adding a shortcut in `~/.config/cmux/cmux.json` instead
+
+```json
+...
+     "shortcuts" : {
+       "bindings" : {
+         "clearAllNotifications" : "cmd+opt+n",
+         "newBrowserWorkspace" : "",
+...
+```
+
+The shortcut I picked was already assigned to a command I don't need, so I had to disable that as well.
 
 ## cmux features to investigate next
 
