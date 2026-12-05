@@ -30,7 +30,7 @@ DESC_AWK = '/^---$$/ { fm++; next }; \
 # Default post: the one with the newest frontmatter date (folder names tie on same-day posts).
 POST ?= $(shell awk 'FNR == 1 { fm = 0 } /^---$$/ { fm++; next } fm == 1 && /^date:/ { d = $$2; gsub(/"/, "", d); print d, FILENAME; nextfile }' content/blog/*/index.md | sort | tail -n 1 | sed 's|^[^ ]* ||; s|/index.md$$||')
 
-.PHONY: help serve build check tags drafts post til image pr mastodon publish
+.PHONY: help serve build check tags list-posts drafts post til image pr mastodon publish
 
 help: ## List all commands
 	@grep -E '^[a-z-]+( [a-z-]+)*:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-12s %s\n", $$1, $$2}'
@@ -54,9 +54,14 @@ check: ## Check posts are date-prefixed, dated and have a feature image
 tags: ## List existing tags by use, to reuse them
 	@awk $(TAGS_AWK) content/blog/*/index.md | sort | uniq -c | sort -rn
 
-list-posts: ## List all existing posts, newest first
-	@set -euo pipefail; fail=0; \
-	echo "Not yet implemented"
+list-posts: ## List all posts, drafts included, newest first
+	@awk 'FNR == 1 { fm = 0; d = ""; p = ""; t = ""; s = "PUBLISHED" }; \
+	  /^---$$/ { if (++fm == 2) print (d != "" ? d : p), s, t; next }; \
+	  fm != 1 { next }; /^draft: *true/ { s = "DRAFT" }; \
+	  /^(date|publishdate):/ { v = $$2; gsub(/["\047]/, "", v); v = substr(v, 1, 10) " " (length(v) > 10 ? substr(v, 12, 5) : "00:00"); \
+	    if (/^date:/) d = v; else p = v }; \
+	  /^title:/ { t = $$0; sub(/^title:[ \t]*/, "", t); gsub(/^["\047]|["\047]$$/, "", t) }' \
+	  content/blog/*/index.md | sort -r | awk '{ printf "%s %s  %-9s  %s\n", $$1, $$2, $$3, substr($$0, length($$1 $$2 $$3) + 4) }'
 
 drafts: ## List draft posts, newest first
 	@awk 'FNR == 1 { fm = 0; d = ""; dr = 0 }; /^---$$/ { if (++fm == 2 && dr) print d, FILENAME; next }; \
