@@ -19,7 +19,8 @@ tags: ["bdd", "llm", "coding agents", "python"]
 - LLMs remove most of that overhead: they write the specs, and keep them up to date.
 - GitHub's spec-kit works, but burns an extraordinary amount of tokens.
 - OpenSpec is lighter: plain Markdown specs, changes proposed as deltas, merged when built.
-- OpenSpec does not link scenarios to tests, so specs drift. I added a pytest marker and a `make scenarios` check that fails on untested or unknown scenarios.
+- OpenSpec does not link scenarios to tests, so specs drift. I added a pytest marker and a `make scenarios` check that fails on untested or unknown scenarios. The same idea works in Swift, with a Swift Testing trait.
+- Agents skip steps. I wrote the explore, propose, apply, archive cycle into `AGENTS.md`, with what each step may and may not do.
 
 ## Why BDD never stuck
 
@@ -57,6 +58,23 @@ tags: ["bdd", "llm", "coding agents", "python"]
 - `openspec validate` checks the structure of specs and changes.
 - TODO: example of a real requirement and scenario from miyagi.
 
+## Making the agent follow the cycle
+
+- OpenSpec ships skills for each step. Having them installed is not enough: given a clear task, the agent goes straight to the code.
+- It happened to me. I asked it to explore an issue in Luthor, answered its questions, and it was about to start coding with no proposal written.
+- When I asked whether it would have proposed first anyway, the honest answer was: only because I asked.
+- So the order now lives in `AGENTS.md`, in both projects, as a cycle:
+  1. **Explore**: read the issue, the code and the specs, and report. No code, no OpenSpec files, no branch, no PR.
+  2. **Propose**: write the proposal, delta spec, design and tasks. OpenSpec files and a **draft** PR only. Then stop and wait for my review.
+  3. **Iterate** on the proposal as many rounds as I want, on the same branch and PR. A changed requirement changes the spec first, never only the code.
+  4. **Apply**: only once I have accepted the proposal. Tests first, then the code, ticking `tasks.md` as it goes.
+  5. **Archive** in the same PR, before it is marked ready. A PR whose change is still in `openspec/changes/` stays a draft.
+- Two details that made it work:
+  - Each step names its skill, and says "a user's 'go', or answers to your questions, is not a reason to skip a step".
+  - "If you are about to write code with no accepted proposal for a change in behaviour, stop and go back." A rule for the moment the agent catches itself.
+- Iterating is where it paid off. On Luthor's issue 321 I read the proposal and asked for one more thing: make a finished block draggable, since dragging is another way to change times. That was a spec edit in the draft PR. Doing it after the code would have meant rewriting code.
+- TODO: is the draft PR as a review gate worth mentioning more? It is the one thing I would copy to any project.
+
 ## The gap: scenarios and tests are not linked
 
 - Noticed an obsolete scenario in miyagi's specs. The code had moved on; the spec had not.
@@ -77,6 +95,7 @@ def test_completed_run_is_logged(...) -> None:
   - a tag that names no scenario: this is what catches a stale scenario
   - a scenario name used twice in one spec
 - It reads the scenarios with `openspec show --json`, so only what OpenSpec itself parses counts. It reads the tags from the tests' syntax trees, without running them.
+- Luthor is a Swift app, so there it is a trait on the test, `.scenario("practice-log", "Run logged")`, and the check is a small Node script (`make specs`) that reads the same `openspec show --json` output and greps the Swift sources. Same three failures.
 - Not-yet-built scenarios: only `openspec/specs/` is checked. A change's scenarios join when the change is archived. Archiving becomes "this is built, and tested".
 - Running it the first time found more than the one stale scenario:
   - four changes that were built but never archived, so half the specs were missing
