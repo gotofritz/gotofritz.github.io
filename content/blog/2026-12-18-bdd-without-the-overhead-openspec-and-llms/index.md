@@ -20,6 +20,7 @@ tags: ["bdd", "llm", "coding agents", "python"]
 - GitHub's spec-kit works, but burns an extraordinary amount of tokens.
 - OpenSpec is lighter: plain Markdown specs, changes proposed as deltas, merged when built.
 - OpenSpec does not link scenarios to tests, so specs drift. I added a pytest marker and a `make scenarios` check that fails on untested or unknown scenarios. The same idea works in Swift, with a Swift Testing trait.
+- Running the cycle on a local model (mlx-lm and opencode, 64 GB Mac) was painfully slow. The cause was not RAM but a 67k-token prompt that opencode sent before I had typed anything.
 - Agents skip steps. I wrote the explore, propose, apply, archive cycle into `AGENTS.md`, with what each step may and may not do.
 
 ## Why BDD never stuck
@@ -103,6 +104,65 @@ def test_completed_run_is_logged(...) -> None:
   - a report format that had changed since the spec was written
   - three scenarios with no test at all
 - TODO: how long it took, and whether it was worth it.
+
+## Running it on a local model
+
+I tried the OpenSpec explore step against a local model instead of a paid API. It chugged for 20 minutes and got nowhere. Here is what I found.
+
+The setup:
+
+- Machine: a Mac with 64 GB of RAM.
+- Server: `mlx_lm.server` with `mlx-community/Qwen3.8-27B-4bit`, a dense 27B model in 4-bit.
+- Client: opencode, pointed at the server.
+
+```sh
+mlx_lm.server --model mlx-community/Qwen3.8-27B-4bit --port 8081 \
+  --max-tokens 4096 --prompt-cache-size 1 --prefill-step-size 1024 \
+  --prompt-concurrency 1 --decode-concurrency 1 \
+  --chat-template-args '{"enable_thinking": false}'
+```
+
+What I assumed: the model is too big for the machine, and I need to close apps.
+
+What was true:
+
+- RAM was not the problem. A 4-bit 27B model is about 15 to 16 GB.
+- The server log shows prompt processing: `Prompt processing progress: 2048/43370`. It moved 1024 tokens every 14 seconds, about 74 tokens per second. A 43k-token prompt is about 10 minutes before the model says a word.
+- With `--prompt-cache-size 1`, any other request evicts the cached prompt. opencode sends side requests, so the whole prompt was processed again and again.
+- Then I sent "say hi" and watched the log: **67,215 tokens** for two words. So the prompt was huge before any task.
+
+Where the 67k came from:
+
+- Not the project: the same total showed in an empty folder.
+- Not an MCP server or opencode's own config: I had none.
+- `~/.claude`: opencode reads Claude Code's global files, so my `CLAUDE.md` and every skill went into each request. Renaming that folder took the prompt from 67,215 to 25,672 tokens. That is about 41k tokens of skills I was not even using.
+- What is left (25k) is opencode's own system prompt and tool definitions.
+- A project `AGENTS.md` adds more. Luthor's is 73 KB, around 18 to 20k tokens, and `CLAUDE.md` imports it. miyagi's is 13 KB.
+
+A small trap on the way: opencode found my config in `~/.opencode/opencode.jsonc` only when run under my home folder. In `/tmp` it found none. It walks up from the folder you start in.
+
+What I would change, and have not yet tested (TODO: results):
+
+- A mixture-of-experts model: `Qwen3-Coder-30B-A3B` has about 30B parameters but only about 3B active per token, so prompt processing should be several times faster.
+- `--prompt-cache-size 8`, so the prompt is processed once per session and later turns only process the new tokens.
+- `--max-tokens 8192`, so a long file edit is not cut off.
+- In opencode's config:
+
+```jsonc
+"limit": { "context": 65536, "output": 8192 },
+"compaction": { "auto": true, "keep": { "tokens": 15000 } }
+```
+
+The original `"context": 8192` was lower than the 25k prompt alone.
+
+- Keep `~/.claude` away from opencode while testing, or turn off its Claude compatibility (TODO: check the exact setting).
+
+Lessons:
+
+- Read the server log: tokens per second and prompt size tell you more than the CPU graph.
+- Send "say hi" first. If that is a big number, trim the prompt before anything else.
+- With a local model, the prompt is the budget. Skills, `AGENTS.md` and tool definitions all cost minutes.
+- This also argues for a short `AGENTS.md`. TODO: split Luthor's code map into its own doc.
 
 ## Next
 
