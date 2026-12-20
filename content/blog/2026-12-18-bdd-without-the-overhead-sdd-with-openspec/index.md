@@ -166,5 +166,11 @@ Lessons:
 
 ## Next
 
-- Opened (TODO: or will open) a feature request on OpenSpec: a language-neutral `openspec coverage` that compares scenarios with a list of tags each project collects its own way.
-- TODO: link to the issue.
+- Opened a feature request on OpenSpec: [issue 2446](https://github.com/Fission-AI/OpenSpec/issues/2446). Asked for a way to list all scenarios, an `openspec coverage` that checks a list of tags each project collects its own way, and a warning on duplicate scenario names.
+- An OpenSpec contributor [replied the same day](https://github.com/Fission-AI/OpenSpec/issues/2446#issuecomment-7852244927). They agree it is a real gap: `validate` checks the form of a spec, not whether it is still true.
+- Listing scenarios: yes, but as a flag on `list` (`openspec list --scenarios --json`), not a new command. The output should leave room for a stable scenario `id`, which other issues already ask for.
+- Coverage: to be continued in [issue 900](https://github.com/Fission-AI/OpenSpec/issues/900), an older proposal to bridge spec-driven development and TDD. That discussion leans towards a comment in the test, `@openspec <capability>#<scenario>`, that OpenSpec scans itself. My version has each project produce its own tag list. Still open: which of the two, and what to do with scenarios in changes not yet archived.
+- No commitment: on issue 900 the maintainers called the direction reasonable but put it behind bigger work, such as monorepo support.
+- Duplicates: they want them keyed on spec, requirement and name. Same name under different requirements is fine. OpenSpec's own specs have five such repeats, so my stricter rule would fail on them. My check does flag those; TODO: relax it to match.
+- They asked me to share the pytest adapter as an example. TODO: post it on the issue.
+- TODO: if `@openspec` comments win, a Swift trait and a pytest marker would both become plain comments. Simpler, but no longer checked by the test runner.
