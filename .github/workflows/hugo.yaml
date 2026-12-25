@@ -36,7 +36,7 @@ jobs:
             | tar -xz -C /usr/local/bin hugo
           hugo version
       - name: Check posts
-        run: make check
+        run: make lint
       - name: Cache restore
         id: cache-restore
         uses: actions/cache/restore@v6

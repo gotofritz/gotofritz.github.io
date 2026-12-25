@@ -25,7 +25,7 @@ Caveman never applies to post text: write those in normal prose. Other vendored 
 ## Code and config
 
 - Use make targets; add one to the `Makefile` (with a `## ` help comment) instead of adding scripts.
-- `make check` and `make build` must pass before a PR. CI runs both.
+- `make qa` must pass before a PR: it runs `make lint` (the posts) and `make build`, and CI runs the same checks. `mk/common.mk` is shared with other repositories and managed by frip, so do not edit it here.
 - Hugo version lives in `.github/workflows/hugo.yaml` (`HUGO_VERSION`); a weekly workflow opens a PR when a new Hugo release is out.
 
 ## Commits and PRs
