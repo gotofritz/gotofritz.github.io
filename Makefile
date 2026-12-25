@@ -1,7 +1,9 @@
 # Works with macOS's make 3.81: no .ONESHELL, so multi-line recipes are
 # joined with "; \" and start with "set -euo pipefail".
 SHELL := /bin/bash
-.DEFAULT_GOAL := help
+
+# help and test-hooks: shared with other repositories and managed by frip, don't edit it here.
+include mk/common.mk
 
 HUGO ?= hugo
 MAGICK := $(shell command -v magick || echo convert)
@@ -30,10 +32,9 @@ DESC_AWK = '/^---$$/ { fm++; next }; \
 # Default post: the one with the newest frontmatter date (folder names tie on same-day posts).
 POST ?= $(shell awk 'FNR == 1 { fm = 0 } /^---$$/ { fm++; next } fm == 1 && /^date:/ { d = $$2; gsub(/"/, "", d); print d, FILENAME; nextfile }' content/blog/*/index.md | sort | tail -n 1 | sed 's|^[^ ]* ||; s|/index.md$$||')
 
-.PHONY: help serve build check tags list-posts drafts post til image pr mastodon publish
+.PHONY: serve build lint qa tags list-posts drafts post til image pr mastodon publish
 
-help: ## List all commands
-	@grep -E '^[a-z-]+( [a-z-]+)*:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-12s %s\n", $$1, $$2}'
+qa: lint build ## Everything that must pass before a PR
 
 serve: ## Run the dev server, drafts included
 	@$(HUGO) server -D --navigateToChanged
@@ -41,7 +42,7 @@ serve: ## Run the dev server, drafts included
 build: ## Build the site into ./public
 	@$(HUGO) --gc --minify
 
-check: ## Check posts are date-prefixed, dated and have a feature image
+lint: ## Check posts are date-prefixed, dated and have a feature image
 	@set -euo pipefail; fail=0; \
 	for d in content/blog/*/; do \
 	  name=$$(basename "$$d"); \
@@ -68,7 +69,9 @@ drafts: ## List draft posts, newest first
 	  fm != 1 { next }; /^draft: *true/ { dr = 1 }; /^date:/ { d = $$2; gsub(/"/, "", d); d = substr(d, 1, 10) }' \
 	  content/blog/*/index.md | sort -r | sed 's|/index.md$$||'
 
-post til: ## New long-form post / TIL post with random image: make post TITLE="..."
+post: ## New long-form post with a random image: make post TITLE="..."
+til: ## New TIL post with a random image: make til TITLE="..."
+post til:
 	@set -euo pipefail; \
 	[[ -n "$${TITLE:-}" ]] || { echo 'usage: make $@ TITLE="..."'; exit 1; }; \
 	slug=$$(printf '%s' "$$TITLE" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g; s/^-+|-+$$//g'); \
