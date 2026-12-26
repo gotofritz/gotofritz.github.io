@@ -47,7 +47,9 @@ which breaks down as
 <dd>_human readable_, i.e. 1k and not 1023</dd>
 
 <dt>S</dt>
-<dd>_separate-dirs_, i.e. just list the content of the dir itself and not its descendants</dd>
+<dd>
+  _separate-dirs_, i.e. just list the content of the dir itself and not its descendants
+</dd>
 
 <dt>~/Library/Thunderbird/Profiles</dt>
 <dd>this is where all your mails are on OS X</dd>

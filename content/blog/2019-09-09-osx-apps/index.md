@@ -28,13 +28,22 @@ _NOTE: install any of the apps here at your own risk._
 <dd>Command launcher. Even though very often it's nothing more than a proxy around Spotlight, I feel naked when working on a machine that doesn't have it.
 I sync the settings with Dropbox</dd>
 
-<dt><a href="https://freemacsoft.net/appcleaner/" title="App Cleaner download page">App Cleaner</a></dt>
-<dd>When I need to download apps like this to remove standard OS X apps I don't want (looking at you, "News") is when I realise I shuld <i>really</i> move to Linux...</dd>
+<dt>
+  <a
+    href="https://freemacsoft.net/appcleaner/"
+    title="App Cleaner download page"
+  >App Cleaner</a>
+</dt>
+<dd>
+  When I need to download apps like this to remove standard OS X apps I don't want (looking at you, "News") is when I realise I shuld <i>really</i> move to Linux...
+</dd>
 
 <dt><a href="http://ankisrs.net/" title="Anki download page">Anki</a> <span role="img" aria-label="essential app" title="essential app">⭐️<span></dt>
 <dd>I am a big fan of Flashcards both for keeping my tech know-how up to date and to practice languages and other things. Sadly the latest desktop upgrade screws up all my custom cards, haven't upgraded for a while</dd>
 
-<dt><a href="https://joplinapp.org/" title="Joplin download page">Joplin</a></dt>
+<dt>
+  <a href="https://joplinapp.org/" title="Joplin download page">Joplin</a>
+</dt>
 <dd>I almost completely migrated out of Evernote. Almost</dd>
 
 <dt><a href="https://calibre-ebook.com/" title="Calibre download page">Calibre</a> <span role="img" aria-label="essential app" title="essential app">⭐️<span></dt>
@@ -43,14 +52,19 @@ I sync the settings with Dropbox</dd>
 <dt><a href="https://dbeaver.io/" title="DBeaver">DBeaver</a></dt>
 <dd>A SQL client for all databases</dd>
 
-<dt><a href="https://www.docker.com/" title="Docker download page">Docker</a></dt>
+<dt>
+  <a href="https://www.docker.com/" title="Docker download page">Docker</a>
+</dt>
 <dd>
-Package Software into Standardized Units for Development, Shipment and Deployment</dd>
+  Package Software into Standardized Units for Development, Shipment and Deployment
+</dd>
 
 <dt><a href="https://www.dropbox.com/" title="Dropbox download page">Dropbox</a> <span role="img" aria-label="essential app" title="essential app">⭐️<span></dt>
 <dd>Essential, if nothing else because I share Alfred settings with it</dd>
 
-<dt><a href="https://www.mozilla.org/" title="Firefox download page">Firefox</a></dt>
+<dt>
+  <a href="https://www.mozilla.org/" title="Firefox download page">Firefox</a>
+</dt>
 <dd>My main browser</dd>
 
 <dt><a href="http://www.gimp.org/" title="Gimp download page">Gimp</a> <span role="img" aria-label="essential app" title="essential app">⭐️<span></dt>
@@ -59,20 +73,38 @@ Package Software into Standardized Units for Development, Shipment and Deploymen
 <dt><a href="https://www.google.com/drive/download/" title="Google Drive download page">Google Drive</a> <span role="img" aria-label="essential app" title="essential app">⭐️<span></dt>
 <dd>Useful to share all sort of stuff you don't mind being indexed by Google</dd>
 
-<dt><a href="http://handbrake.fr/" title="Handbrake download page">Handbrake</a></dt>
-<dd>The best for video transcoder for Macs, comes with a CLI version as well</dd>
+<dt>
+  <a href="http://handbrake.fr/" title="Handbrake download page">Handbrake</a>
+</dt>
+<dd>
+  The best for video transcoder for Macs, comes with a CLI version as well
+</dd>
 
 <dt><a href="http://mxcl.github.com/homebrew/" title="Homebrew download page">Homebrew</a> <span role="img" aria-label="essential app" title="essential app">⭐️<span></dt>
 <dd>If you use a Mac and you do something even remotely technical you need Homebrew, simple as that</dd>
 
-<dt><a href="https://www.macdvdripperpro.com/" title="MacX DVD Ripper Pro download page">MacX DVD Ripper Pro</a></dt>
-<dd>DVD cost more money than they are worth and if they get scratched they become useless. I use this app to make backups</dd>
+<dt>
+  <a
+    href="https://www.macdvdripperpro.com/"
+    title="MacX DVD Ripper Pro download page"
+  >MacX DVD Ripper Pro</a>
+</dt>
+<dd>
+  DVD cost more money than they are worth and if they get scratched they become useless. I use this app to make backups
+</dd>
 
 <dt><a href="https://www.malwarebytes.com/" title="MalwareBytes download page">MalwareBytes</a> <span role="img" aria-label="essential app" title="essential app">⭐️<span></dt>
 <dd>Malware protection app</dd>
 
-<dt><a href="http://www.mrrsoftware.com/MRRSoftware/NameChanger.html" title="NameChanger download page">NameChanger</a></dt>
-<dd>Batch file-renaming app. I know there are CLI utils for achieving the same, but I haven't got around researching them, and I am used to this</dd>
+<dt>
+  <a
+    href="http://www.mrrsoftware.com/MRRSoftware/NameChanger.html"
+    title="NameChanger download page"
+  >NameChanger</a>
+</dt>
+<dd>
+  Batch file-renaming app. I know there are CLI utils for achieving the same, but I haven't got around researching them, and I am used to this
+</dd>
 
 <dt><a href="http://www.omnigroup.com/products/omnidisksweeper/" title="OmniDiskSweeper download page">OmniDiskSweeper</a> <span role="img" aria-label="essential app" title="essential app">⭐️<span></dt>
 <dd>A utility to quickly find large files and get rid of them. You'd think it should be easy to do from Finder, but this is much more convenient</dd>
@@ -80,7 +112,9 @@ Package Software into Standardized Units for Development, Shipment and Deploymen
 <dt><a href="http://www.titanium.free.fr/download.php" title="OnyX download page">OnyX</a> <span role="img" aria-label="essential app" title="essential app">⭐️<span></dt>
 <dd>An all-in-one system maintenance tool and optimizer. Another essential app</dd>
 
-<dt><a href="https://www.usebruno.com/" title="Bruno download page">Bruno</a></dt>
+<dt>
+  <a href="https://www.usebruno.com/" title="Bruno download page">Bruno</a>
+</dt>
 <dd>A dev tool for http requests. Replaces postman</dd>
 
 <dt><a href="https://www.thunderbird.net" title="Thunderbird download page">Thunderbird</a> <span role="img" aria-label="essential app" title="essential app">⭐️<span></dt>

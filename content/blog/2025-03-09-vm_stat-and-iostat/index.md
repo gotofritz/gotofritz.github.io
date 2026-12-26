@@ -85,7 +85,6 @@ Mach Virtual Memory Statistics: (page size of 16384 bytes)
     free   active   specul inactive throttle    wired  prgable   faults ..
   110829  1722815    35133  1710051        0   236486    38767   19361M ..
   108623  1724850    35133  1710050        0   236527    38771     5640 ..
-
 ```
 
 ### What to look for

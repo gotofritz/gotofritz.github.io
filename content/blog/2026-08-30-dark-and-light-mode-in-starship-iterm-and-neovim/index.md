@@ -1,16 +1,17 @@
 ---
-title: 'Dark and Light Mode in Starship Iterm and Neovim'
+title: "Dark and Light Mode in Starship Iterm and Neovim"
 date: "2026-08-30T16:25:15+02:00"
 
 description: As I go deeper into programming on the CLI without using VSCode or other IDEs, I came across the issue that some of my tools don't handle light / dark mode elegantly, and I had to do a bit of hacking.
 
-tags: ["cli","neovim", "starship", "iterm"]
+tags: ["cli", "neovim", "starship", "iterm"]
 mastodon: https://hachyderm.io/@gotofritz/117186261577758811
 ---
 
 ## The problem I am trying to solve
 
 I keep several terminals open for different projects. I change the background colour of the terminal so that I can quickly tell which one I am looking at. Not all apps I use handle that well out of the box.
+
 ## Starship
 
 [Starship](https://starship.rs/) is my prompt of choice. I like it because it's fast and it has, by default, pretty much all the bits I previously had to add manually, but configured in a TOML file.
@@ -54,7 +55,7 @@ Neovim with the solarized theme gets its cursor settings from the terminal. I us
 
 The only way to have dark and light mode seems to be to have two config files. I took the original one I use, starship.toml, then fed it to Claude Code to turn it into something suitable for dark mode, fine-tuned it, and then saved it as starship-dark.toml. Now the trick is to switch config file depending on the profile.
 
-Starship reads the env variable `$STARSHIP_CONFIG` to decide which config file to load. So it should be just a matter of overwriting that for a particular profile. It should be easy enough. But it isn't in iTerm2; all it offers is  [very opaque and user-unfriendly approach](https://iterm2.com/documentation-scripting-fundamentals.html#setting-user-defined-variables) which I have no intention to explore. But I found that the (undocumented) setting `Send text at start` can be used for bash commands. So I send `export STARSHIP_CONFIG=/Users/fritz/Dropbox/_TRANSFER/starship-dark.toml  && /opt/homebrew/bin/starship init bash` which loads my settings from Dropbox (I keep them there because I use them at work too) and then reloads the profile. Not elegant, but functional.
+Starship reads the env variable `$STARSHIP_CONFIG` to decide which config file to load. So it should be just a matter of overwriting that for a particular profile. It should be easy enough. But it isn't in iTerm2; all it offers is [very opaque and user-unfriendly approach](https://iterm2.com/documentation-scripting-fundamentals.html#setting-user-defined-variables) which I have no intention to explore. But I found that the (undocumented) setting `Send text at start` can be used for bash commands. So I send `export STARSHIP_CONFIG=/Users/fritz/Dropbox/_TRANSFER/starship-dark.toml  && /opt/homebrew/bin/starship init bash` which loads my settings from Dropbox (I keep them there because I use them at work too) and then reloads the profile. Not elegant, but functional.
 
 ![An iTerm profile settings screen showing the export STARTSHIP command described in the text](./starship-mode.png)
 

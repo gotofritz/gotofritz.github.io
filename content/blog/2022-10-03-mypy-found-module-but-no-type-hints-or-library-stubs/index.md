@@ -4,7 +4,7 @@ description: |-
 publishdate: 2022-10-03
 draft: false
 archived: false
-title: 'mypy: found module but no type hints or library stubs'
+title: "mypy: found module but no type hints or library stubs"
 tags:
   - Python
   - tip

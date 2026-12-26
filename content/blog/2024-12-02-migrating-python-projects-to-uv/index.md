@@ -46,7 +46,6 @@ That worked because my project setup was quite simple.
 The project already had a `[project.scripts]` section with the entry point for the CLI app. All I had to do was to add this section to the `pyproject.toml`
 
 ```toml
-
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"

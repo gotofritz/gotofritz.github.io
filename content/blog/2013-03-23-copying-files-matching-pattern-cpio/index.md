@@ -34,10 +34,14 @@ It breaks down as
 <dd>run the find command, searching in DIR_FROM (in OS X, you can just drag DIR_FROM from the Finder to the Terminal window instead of typing it all out)</dd>
 
 <dt>\!</dt>
-<dd>since we are ignoring files, use ! (negative) to find files which do NOT match the pattern. The slash is needed, because esclamation marks mean something to Terminal, and we want Terminal to ignore that</dd>
+<dd>
+  since we are ignoring files, use ! (negative) to find files which do NOT match the pattern. The slash is needed, because esclamation marks mean something to Terminal, and we want Terminal to ignore that
+</dd>
 
-<dt>\( </dt>
-<dd>the parenthesis groups conditions together, since we have more than one. Again, the slash is needed because we want Terminal to ignore its special meaning</dd>
+<dt>\(</dt>
+<dd>
+  the parenthesis groups conditions together, since we have more than one. Again, the slash is needed because we want Terminal to ignore its special meaning
+</dd>
 
 <dt>-path "*/.git/*"</dt>
 <dd>this is the condition "the path includes '/.git' anywhere in it"</dd>
@@ -73,7 +77,9 @@ It turns out the simplest way is to copy all files first, then find the .git one
 <dd>this is how you copy a directory in Terminal. cp is the command to copy files on the shell, but it won't do directories. cp -R is used to copy directories. R stands for "recursive", it is common to many other shell commands</dd>
 
 <dt class="long-line">find DIR_TO \( -path "*/.git/*" -or -name ".git" \)</dt>
-<dd class="long-line">almost as before - but note there is no \! this time. That's because we want to find the files we don't need, rather than ignore them.</dd>
+<dd class="long-line">
+  almost as before - but note there is no \! this time. That's because we want to find the files we don't need, rather than ignore them.
+</dd>
 
 <dt>-delete</dt>
 <dd>deletes the files it finds. I suggest to try it with -print first, just to double check</dd>
@@ -112,14 +118,20 @@ This looks good at first, but there's a problem - it finds and copies the files,
 <dt>cd DIR_FROM</dt>
 <dd>move to the directory you are copying - this is where the directory structure will be calculated from</dd>
 
-<dt class="long-line">find . \! \(  -name . -or -path "*/.git/*" -or -name ".git" \)</dt>
-<dd class="long-line">similar to the previous find command, but note how DIR_FROM is replaced with '.', which means 'here'. Also, there is an extra condition, `-name .`, without which empty .git directories would be created.</dd>
+<dt class="long-line">
+  find . \! \( -name . -or -path "*/.git/*" -or -name ".git" \)
+</dt>
+<dd class="long-line">
+  similar to the previous find command, but note how DIR_FROM is replaced with '.', which means 'here'. Also, there is an extra condition, `-name .`, without which empty .git directories would be created.
+</dd>
 
-<dt>-print </dt>
+<dt>-print</dt>
 <dd>prints out the filename</dd>
 
 <dt>|</dt>
-<dd>pass the results of the command on the left (find) to the one on the right (cpio)</dd>
+<dd>
+  pass the results of the command on the left (find) to the one on the right (cpio)
+</dd>
 
 <dt>cpio -padv PTH_TO</dt>
 <dd>run the cpio command in 'move files across' mode (p) with options d (create directory structure) -a (reset access time on copied files) -v (verbose, i.e., show me what you are doing)</dd>

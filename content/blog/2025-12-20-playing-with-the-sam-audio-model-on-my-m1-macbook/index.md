@@ -143,7 +143,6 @@ On macOS, `PyAV` (a dependency for many audio-video models) often fails with an 
 ❯ conda activate sam-audio
 # Force-build PyAV from source
 ❯ pip install av --no-binary av
-
 ```
 
 ### Installing Meta dependencies
@@ -156,7 +155,6 @@ SAM-Audio requires several Meta research modules. I installed these in order:
 ❯ pip install git+https://github.com/facebookresearch/ImageBind.git
 ❯ pip install git+https://github.com/facebookresearch/dacvae.git
 ❯ pip install git+https://github.com/lematt1991/CLAP.git
-
 ```
 
 ## Making Meta's perception_models work on a Mac

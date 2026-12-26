@@ -1,5 +1,5 @@
 ---
-title: 'Backing up a hard disk to another in OS X'
+title: "Backing up a hard disk to another in OS X"
 publishdate: 2016-01-16T22:44:00+01:00
 draft: false
 description: <a href="https://en.wikipedia.org/wiki/Time_Machine_(OS_X)">Time Machine</a> does its own backup magic, but sometimes you just simply want two identical copies of the same hard disk. For that <a href="https://en.wikipedia.org/wiki/Rsync">rsync</a> is the way to go

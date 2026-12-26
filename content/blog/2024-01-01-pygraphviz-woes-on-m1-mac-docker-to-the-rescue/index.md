@@ -11,7 +11,7 @@ description: I was trying to install <a href="https://github.com/pygraphviz/pygr
 slug: pygraphviz-woes-on-m1-mac-docker-to-the-rescue
 ---
 
-Pygraphviz, a wrapper for [Graphviz](https://www.graphviz.org/), streamlines graph visualizations (think nodes and connections). While tinkering with [Networkx](https://networkx.org/), I hit a roadblock—pygraphviz was a prerequisite for reading graphs stored in files using the [DOT language](<https://en.wikipedia.org/wiki/DOT_(graph_description_language)>).
+Pygraphviz, a wrapper for [Graphviz](https://www.graphviz.org/), streamlines graph visualizations (think nodes and connections). While tinkering with [Networkx](https://networkx.org/), I hit a roadblock—pygraphviz was a prerequisite for reading graphs stored in files using the [DOT language](https://en.wikipedia.org/wiki/DOT_(graph_description_language)).
 
 Installing pygraphviz invokes the C/C++ compiler to create bindings to Graphviz. The hitch is telling the compiler where to find Graphviz. A seemingly straightforward task, but predictably tricky in Python. Since I installed graphviz with brew, the location of the source files is easily found with
 

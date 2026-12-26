@@ -1,17 +1,16 @@
 ---
-title: 'Creating Shell Aliases From Bash History'
+title: "Creating Shell Aliases From Bash History"
 date: "2026-10-25T00:14:50+02:00"
 
 description: |-
- I hacked together my own low-tech solution to the problem of constantly having to type out paths for cd
+  I hacked together my own low-tech solution to the problem of constantly having to type out paths for cd
 
 tags: [
- "bash",
- "cli",
+  "bash",
+  "cli",
 ]
 
 mastodon: https://hachyderm.io/@gotofritz/117498562229556816
-
 ---
 
 ## TL;DR

@@ -34,10 +34,14 @@ The first column indicates that an item was added, deleted, or otherwise changed
 <dd>Item has been modified.</dd>
 
 <dt>R</dt>
-<dd>Item has been replaced in your working copy. This means the file was scheduled for deletion, and then a new file with the same name was scheduled for addition in its place.</dd>
+<dd>
+  Item has been replaced in your working copy. This means the file was scheduled for deletion, and then a new file with the same name was scheduled for addition in its place.
+</dd>
 
 <dt>C</dt>
-<dd>The contents (as opposed to the properties) of the item conflict with updates received from the repository.</dd>
+<dd>
+  The contents (as opposed to the properties) of the item conflict with updates received from the repository.
+</dd>
 
 <dt>X</dt>
 <dd>Item is related to an externals definition.</dd>
@@ -49,7 +53,9 @@ The first column indicates that an item was added, deleted, or otherwise changed
 <dd>Item is not under version control.</dd>
 
 <dt>!</dt>
-<dd>Item is missing (e.g. you moved or deleted it without using svn). This also indicates that a directory is incomplete (a checkout or update was interrupted).</dd>
+<dd>
+  Item is missing (e.g. you moved or deleted it without using svn). This also indicates that a directory is incomplete (a checkout or update was interrupted).
+</dd>
 
 <dt>~</dt>
 <dd>Item is versioned as one kind of object (file, directory, link), but has been replaced by different kind of object.
@@ -116,19 +122,27 @@ The sixth column is populated with lock information.
 <dl class="code-breakdown">
 
 <dt>&nbsp;</dt>
-<dd>When --show-updates is used, the file is not locked. If --show-updates is not used, this merely means that the file is not locked in this working copy.</dd>
+<dd>
+  When --show-updates is used, the file is not locked. If --show-updates is not used, this merely means that the file is not locked in this working copy.
+</dd>
 
 <dt>K</dt>
 <dd>File is locked in this working copy.</dd>
 
 <dt>O</dt>
-<dd>File is locked either by another user or in another working copy. This only appears when --show-updates is used.</dd>
+<dd>
+  File is locked either by another user or in another working copy. This only appears when --show-updates is used.
+</dd>
 
 <dt>T</dt>
-<dd>File was locked in this working copy, but the lock has been  stolen and is invalid. The file is currently locked in the repository. This only appears when --show-updates is used.</dd>
+<dd>
+  File was locked in this working copy, but the lock has been stolen and is invalid. The file is currently locked in the repository. This only appears when --show-updates is used.
+</dd>
 
 <dt>B</dt>
-<dd>File was locked in this working copy, but the lock has been  broken and is invalid. The file is no longer locked This only appears when --show-updates is used.</dd>
+<dd>
+  File was locked in this working copy, but the lock has been broken and is invalid. The file is no longer locked This only appears when --show-updates is used.
+</dd>
 
 </dl>
 

@@ -1,5 +1,5 @@
 ---
-title: 'macOS 26.6 Breaks Command Line Tools'
+title: "macOS 26.6 Breaks Command Line Tools"
 date: "2026-08-29T12:29:18+02:00"
 
 description: "My Mac updated itself to 26.6, and git stopped working. I found a fix on the internets."

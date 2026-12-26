@@ -32,13 +32,17 @@ Read further for more explanations
 <dd>every filename you find will be passed to...</dd>
 
 <dt>xargs</dt>
-<dd>transform what it receives (i.e., the filename) into a CLI argument for ...</dd>
+<dd>
+  transform what it receives (i.e., the filename) into a CLI argument for ...
+</dd>
 
 <dt>sed</dt>
 <dd>So that will be equivalent to `sed filename1`, `sed filename2`, ...</dd>
 
 <dt>-i.bak</dt>
-<dd>`-i` will make the changes in place. Macs force you to create a backup file, for your own protection. In this case they will be called `filename1.bak` `filename2.bak` ...</dd>
+<dd>
+  `-i` will make the changes in place. Macs force you to create a backup file, for your own protection. In this case they will be called `filename1.bak` `filename2.bak` ...
+</dd>
 
 <dt>-f /PTH/TO/SED_RULES.sed</dt>
 <dd>Loads a list of scripts to apply from SED_RULES.sed. The file can be named everything, doesn't have to end with .sed</dd>

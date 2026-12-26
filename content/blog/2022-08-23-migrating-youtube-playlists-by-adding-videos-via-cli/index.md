@@ -236,7 +236,6 @@ DONE
 
 # it is the same as the old one? YES - there is no output
 ❯ diff data/20220828T225131_data.csv data/20220828T172321_data.csv
-
 ```
 
 ## Step 5: Extract video and playlist IDs from csv rows
