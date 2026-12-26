@@ -36,7 +36,7 @@ The toot is `TEXT` (default: the post's description), the post's link, then `#bl
 4. Paste it as `MASTODON_TOKEN` in `.env`. `MASTODON_INSTANCE` defaults to `hachyderm.io`. Exported env vars work too.
 5. Check with `make mastodon DRY_RUN=1`.
 
-Requirements: `hugo` (extended), `ffmpeg`, ImageMagick, `gh` for `pr`, `publish` and `mastodon`, and `curl` and `jq` for `mastodon`. `make publish` and `make mastodon` enable auto-merge on their PRs, which needs the repo settings in [`infra/github`](infra/github/README.md) applied.
+Requirements: `hugo` (extended), `ffmpeg`, ImageMagick, `gh` for `pr`, `publish` and `mastodon`, and `curl` and `jq` for `mastodon`. `make publish` and `make mastodon` enable auto-merge on their PRs, which needs the repo settings in [`infra`](infra/README.md).
 
 ## Thanks
 
