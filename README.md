@@ -17,6 +17,7 @@ make til TITLE="Your TIL"                # TIL: titled "TIL: ...", frontmatter a
 make image POST=content/blog/<dir>       # regenerate the feature image
 make tags                                # existing tags, most used first
 make drafts                              # draft posts, newest first
+make fmt                                 # format the files with uncommitted changes, so old posts stay as they are
 make pr                                  # commit the latest post and open a PR
 make publish [TEXT="..."]                # date a draft today (renaming its folder), set draft: false via an auto-merge PR, wait until live, then make mastodon
 make mastodon DRY_RUN=1                  # preview the toot for the latest post
@@ -36,7 +37,7 @@ The toot is `TEXT` (default: the post's description), the post's link, then `#bl
 4. Paste it as `MASTODON_TOKEN` in `.env`. `MASTODON_INSTANCE` defaults to `hachyderm.io`. Exported env vars work too.
 5. Check with `make mastodon DRY_RUN=1`.
 
-Requirements: `hugo` (extended), `ffmpeg`, ImageMagick, `gh` for `pr`, `publish` and `mastodon`, and `curl` and `jq` for `mastodon`. `make publish` and `make mastodon` enable auto-merge on their PRs, which needs the repo settings in [`infra`](infra/README.md).
+Requirements: `hugo` (extended), `ffmpeg`, ImageMagick, `gh` for `pr`, `publish` and `mastodon`, `curl` and `jq` for `mastodon`, and `dprint` for `fmt` (`brew install dprint`). `make publish` and `make mastodon` enable auto-merge on their PRs, which needs the repo settings in [`infra`](infra/README.md).
 
 ## Thanks
 

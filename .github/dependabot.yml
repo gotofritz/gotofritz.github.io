@@ -1,8 +1,8 @@
 # see https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference
 version: 2
 updates:
-  # Only GitHub Actions: npm deps (prettier) aren't used in CI or the Makefile,
-  # and Hugo is bumped by .github/workflows/hugo-update.yml.
+  # Only GitHub Actions: Hugo is bumped by .github/workflows/hugo-update.yml,
+  # and dprint's plugins by hand with `dprint config update`.
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:

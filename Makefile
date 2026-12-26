@@ -32,7 +32,7 @@ DESC_AWK = '/^---$$/ { fm++; next }; \
 # Default post: the one with the newest frontmatter date (folder names tie on same-day posts).
 POST ?= $(shell awk 'FNR == 1 { fm = 0 } /^---$$/ { fm++; next } fm == 1 && /^date:/ { d = $$2; gsub(/"/, "", d); print d, FILENAME; nextfile }' content/blog/*/index.md | sort | tail -n 1 | sed 's|^[^ ]* ||; s|/index.md$$||')
 
-.PHONY: serve build lint qa tags list-posts drafts post til image pr mastodon publish
+.PHONY: serve build lint fmt qa tags list-posts drafts post til image pr mastodon publish
 
 qa: lint build ## Everything that must pass before a PR
 
@@ -51,6 +51,9 @@ lint: ## Check posts are date-prefixed, dated and have a feature image
 	  compgen -G "$$d/feature.*" >/dev/null || { echo "$$d: no feature image"; fail=1; }; \
 	done; \
 	exit $$fail
+
+fmt: ## Format the files with uncommitted changes (not the templates)
+	@dprint fmt --dirty --allow-no-files
 
 tags: ## List existing tags by use, to reuse them
 	@awk $(TAGS_AWK) content/blog/*/index.md | sort | uniq -c | sort -rn
