@@ -9,3 +9,4 @@ synced:
     github/settings: {version: 2, path: infra/modules/repository/main.tf}
 not_needed:
   .: [github/pr-title, github/audit-javascript]
+not_required: [hugo.yaml]
