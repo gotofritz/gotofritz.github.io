@@ -6,7 +6,7 @@ components:
 synced:
   .:
     make/common: {version: 1, path: mk/common.mk}
-    github/settings: {version: 2, path: infra/modules/repository/main.tf}
+    github/settings: {version: 3, path: infra/modules/repository/main.tf}
 not_needed:
   .: [github/pr-title, github/audit-javascript]
 not_required: [hugo.yaml]
