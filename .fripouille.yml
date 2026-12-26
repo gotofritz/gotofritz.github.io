@@ -2,7 +2,7 @@
 # "unknown" means not decided yet: detection still applies.
 components:
   .: {function: unknown}
-  infra/github: {function: unknown}
+  infra: {function: unknown}
 synced:
   .:
     make/common: {version: 1, path: mk/common.mk}
