@@ -16,7 +16,6 @@ It's a very unslick util for tidying up HTML markup which gets the job done. To 
 
 ```bash
 ❯ brew install tidy
-
 ```
 
 ## Tidy usage
@@ -25,14 +24,12 @@ To pretty print `input.xml` and save the output to `pretty_printed.xml`
 
 ```bash
 ❯ tidy -xml -i input.xml > pretty_printed.xml
-
 ```
 
 There are several [command line options](http://tidy.sourceforge.net/docs/quickref.html#break-before-br). For example, to change the case of tabs to uppercase:
 
 ```bash
 ❯ tidy -xml --uppercase-tags y  -i input.xml
-
 ```
 
 ## Visual Studio Code

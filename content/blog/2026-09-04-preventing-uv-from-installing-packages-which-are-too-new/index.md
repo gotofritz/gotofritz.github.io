@@ -1,12 +1,12 @@
 ---
-title: 'Preventing Uv From Installing Packages Which Are Too New'
+title: "Preventing Uv From Installing Packages Which Are Too New"
 date: "2026-09-04T01:35:05+02:00"
 
 description: uv, the python package manager, has a settings to prevent installation of packages which are too new. You can set it globally and override it on a per project basis
 
 tags: [
   "python",
-  "uv"
+  "uv",
 ]
 
 mastodon: https://hachyderm.io/@gotofritz/117209863088594371

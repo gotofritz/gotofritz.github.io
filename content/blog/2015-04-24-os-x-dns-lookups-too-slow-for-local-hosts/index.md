@@ -1,5 +1,5 @@
 ---
-title: 'OS X DNS lookups too slow for local hosts'
+title: "OS X DNS lookups too slow for local hosts"
 publishdate: 2015-04-24T13:03:00+01:00
 description: OS can sometimes take forever to resolve hosts setup on my local machine. Here is how I solved it.
 draft: false

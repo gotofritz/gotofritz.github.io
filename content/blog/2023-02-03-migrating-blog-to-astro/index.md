@@ -102,13 +102,13 @@ The Astro dev team, just as the Svelte team, are committed to indenting the code
 It took me a while to find out how - the `.prettierrc.js` config file _does_ have spaces, but astro didn't honour it. Turns out the `.eslintrc.js` plugin file ignored that setting. I made sure it didn't
 
 ```js
-  "prettier/prettier": [
-    "off",
-    {},
-    {
-      usePrettierrc: true,
-    },
-  ],
+"prettier/prettier": [
+  "off",
+  {},
+  {
+    usePrettierrc: true,
+  },
+],
 ```
 
 ### Validating post schema with zod
@@ -406,7 +406,6 @@ And finally use it in the BlogPost layout. I've added the links above the Table 
 +      </nav>
        <h2 class="font-semibold">Table of Contents</h2>
 ...
-
 ```
 
 ## Preventing the main content area from expanding when the content is too wide

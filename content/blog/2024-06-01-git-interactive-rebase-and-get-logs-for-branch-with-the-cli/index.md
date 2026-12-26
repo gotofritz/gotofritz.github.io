@@ -93,10 +93,14 @@ ac470ac added some more test
 <dd>displays the commit history of the repository</dd>
 
 <dt>--pretty=short --oneline</dt>
-<dd>condenses the output to one line per commit. These flags simplify the display, but they are just a few of <a href="https://git-scm.com/docs/git-log">many available</a></dd>
+<dd>
+  condenses the output to one line per commit. These flags simplify the display, but they are just a few of <a href="https://git-scm.com/docs/git-log">many available</a>
+</dd>
 
 <dt>$(</dt>
-<dd>starts a subshell to execute a command and use its output in the git log command</dd>
+<dd>
+  starts a subshell to execute a command and use its output in the git log command
+</dd>
 
 <dt>git</dt>
 <dd>this is another git command, running separately</dd>
@@ -114,7 +118,9 @@ ac470ac added some more test
 <dd>ends the subshell command, i.e. the 'A' in `git log A..B`</dd>
 
 <dt>..</dt>
-<dd>indicates that we are passing a range of commits to git log, which ends at...</dd>
+<dd>
+  indicates that we are passing a range of commits to git log, which ends at...
+</dd>
 
 <dt>HEAD</dt>
 <dd>...the most recent commit in this branch</dd>
@@ -154,13 +160,19 @@ fixup fd894c7 even more text changes
 <dd>launches the Git command-line tool</dd>
 
 <dt>rebase</dt>
-<dd>puts the commits from the current branch into a temporary area, updates the commit history, then moves the current commits back</dd>
+<dd>
+  puts the commits from the current branch into a temporary area, updates the commit history, then moves the current commits back
+</dd>
 
 <dt>-i</dt>
-<dd>makes the rebase interactive, i.e., before putting the commits back, it opens an editor window where you can decide what to do with each commit. It's the only way you can squash them, sadly you can't simply tell Git "squash them all".</dd>
+<dd>
+  makes the rebase interactive, i.e., before putting the commits back, it opens an editor window where you can decide what to do with each commit. It's the only way you can squash them, sadly you can't simply tell Git "squash them all".
+</dd>
 
 <dt>$(</dt>
-<dd>starts a subshell to execute a command and use its output in the git log command</dd>
+<dd>
+  starts a subshell to execute a command and use its output in the git log command
+</dd>
 
 <dt>git</dt>
 <dd>it's gits all the way down</dd>
@@ -197,13 +209,17 @@ I understand the Unix philosophy, and combining simple commands to achieve compl
 <dd>the tiny script is a standard Unix text editor which...</dd>
 
 <dt>-i</dt>
-<dd>...edits the commit history there and then without creating a copy (by default sed likes to create copies for safety)</dd>
+<dd>
+  ...edits the commit history there and then without creating a copy (by default sed likes to create copies for safety)
+</dd>
 
 <dt>-e "</dt>
 <dd>...and itself runs a little script</dd>
 
 <dt>1!</dt>
-<dd>on any line except the first (we want the first commit to stay as "pick"). Note that the ! inside " is ok here, because we have a ' outside</dd>
+<dd>
+  on any line except the first (we want the first commit to stay as "pick"). Note that the ! inside " is ok here, because we have a ' outside
+</dd>
 
 <dt>s/pick/fixup/</dt>
 <dd>change the first "pick" on each line to "fixup"</dd>
@@ -212,13 +228,19 @@ I understand the Unix philosophy, and combining simple commands to achieve compl
 <dd>get me out of here</dd>
 
 <dt>git</dt>
-<dd>now the actual command starts. It's our old friend, the Git command-line tool</dd>
+<dd>
+  now the actual command starts. It's our old friend, the Git command-line tool
+</dd>
 
 <dt>rebase</dt>
-<dd>puts the commits from the current branch into a temporary area, updates the commit history, then move the current commits back</dd>
+<dd>
+  puts the commits from the current branch into a temporary area, updates the commit history, then move the current commits back
+</dd>
 
 <dt>-i</dt>
-<dd>make the rebase interactive, but before opening the editor it checks whether GIT_SEQUENCE_EDITOR has somehing ini it. In this case it does, so it uses it without further feedback</dd>
+<dd>
+  make the rebase interactive, but before opening the editor it checks whether GIT_SEQUENCE_EDITOR has somehing ini it. In this case it does, so it uses it without further feedback
+</dd>
 
 <dt>$(</dt>
 <dd>start a command inside the command, so that you can use its output</dd>

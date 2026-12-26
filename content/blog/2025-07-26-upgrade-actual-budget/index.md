@@ -3,7 +3,7 @@ title: Upgrading Actual Budget
 date: "2025-07-26T15:24:20+02:00"
 
 description: |-
-    [Actual Budget](https://actualbudget.org/) is the open source budgeting app I replaced YNAB with. They have now merged all the Actual apps into one repo, which meant running a migration.
+  [Actual Budget](https://actualbudget.org/) is the open source budgeting app I replaced YNAB with. They have now merged all the Actual apps into one repo, which meant running a migration.
 
 tags: ["actual budget", "open source software"]
 ---

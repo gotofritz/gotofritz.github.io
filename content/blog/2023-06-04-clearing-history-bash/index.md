@@ -51,7 +51,7 @@ Pressing the up arrow cycles through _all_ the commands, which can be tedious if
 
 A more powerful way is to use `reverse-i-search`. The i stands for "incremental", because bash shows you a result as soon as you type a character, and then it refines the search as you type the next character, and so on. A typical incremental search goes like this
 
-1. Enter `<CTRL>-R` on the terminal. That will bring up the prompt `` (reverse-i-search)`': ``
+1. Enter `<CTRL>-R` on the terminal. That will bring up the prompt ``(reverse-i-search)`':``
 1. Type a few characters from the commands you are after
 1. As you type, bash will bring up the most recent command that matches it
 1. You can cycle backwards through the list of matching commands by entering more `<CTRL-R>`. In theory you could use `<CTRL-S>` to cycle forward, but that's not enabled on many terminals. I jave never needed it enough to make me want to research how to enable it, but [here's a starting point on Stack Overflow](https://unix.stackexchange.com/questions/73498/how-to-cycle-through-reverse-i-search-in-bash) if you are interested.

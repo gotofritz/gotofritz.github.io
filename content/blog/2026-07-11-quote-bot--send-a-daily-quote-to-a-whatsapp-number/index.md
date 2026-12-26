@@ -1,16 +1,16 @@
 ---
-title: 'quote-bot: Send a Daily Quote to a WhatsApp Number'
+title: "quote-bot: Send a Daily Quote to a WhatsApp Number"
 date: "2026-07-11T17:30:03+02:00"
 
 description: |-
-    When I'm making music in the evenings, I like a little creative nudge. So I built a self-hosted system that sends me a daily [Oblique Strategy](https://en.wikipedia.org/wiki/Oblique_Strategies) quote on WhatsApp while I play - free to run and using WhatsApp Web directly from my machine. Here's how it works.
+  When I'm making music in the evenings, I like a little creative nudge. So I built a self-hosted system that sends me a daily [Oblique Strategy](https://en.wikipedia.org/wiki/Oblique_Strategies) quote on WhatsApp while I play - free to run and using WhatsApp Web directly from my machine. Here's how it works.
 
 mastodon: https://hachyderm.io/@gotofritz/116902832122853266
-tags: ["cli","osx"]
-
+tags: ["cli", "osx"]
 ---
 
 > ## Edit
+>
 > The project is now archived. It worked well as a proof of concept, but since I don’t really use WhatsApp, I wasn’t seeing the messages come through unless I manually opened the app. At that point, I might as well have built a simpler app or website displaying a rotating selection of quotes.
 
 `quote-bot` is a command-line tool that:

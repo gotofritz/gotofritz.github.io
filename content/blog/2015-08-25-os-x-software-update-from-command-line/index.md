@@ -55,7 +55,6 @@ Software Update found the following new or updated software:
         ProApps QuickTime codecs (1.0), 968K [recommended]
     * JavaForOSX-1.0
         Java for OS X 2012-005 (1.0), 65288K [recommended]
-
 ```
 
 You can then install individual packages by simply naming them
@@ -77,4 +76,4 @@ Note that the --ignore flag will persist until it is reset with `--reset-ignored
 ❯ softwareupdate --reset-ignored
 ```
 
-More options can be viewed with `softwareupdate -h` or `man softwareupdate
+More options can be viewed with ``softwareupdate -h`` or `man softwareupdate

@@ -1,6 +1,6 @@
-locale = 'en-gb'
-title = 'gotofritz'
-theme = 'hugo-bearblog'
+locale = "en-gb"
+title = "gotofritz"
+theme = "hugo-bearblog"
 
 # to use --- for frontmatter
 metaDataFormat = "yaml"
@@ -16,7 +16,7 @@ faviconAppleTouch = "apple-touch-icon.png"
 
 [markup]
   [markup.goldmark]
-	renderer.unsafe = true
+  renderer.unsafe = true
 
 [minify]
   disableCSS = false
@@ -24,8 +24,8 @@ faviconAppleTouch = "apple-touch-icon.png"
   disableJS = false
   disableJSON = false
   disableSVG = false
-	minifyOutput = true
+  minifyOutput = true
 
 [caches]
   [caches.images]
-    dir = ':cacheDir/images'
+    dir = ":cacheDir/images"

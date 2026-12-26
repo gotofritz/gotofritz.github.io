@@ -41,7 +41,6 @@ HCP Terraform is HashiCorp's hosted service (it used to be called Terraform Clou
 
 <u>Why Local</u>: otherwise HCP runs Terraform on its own machines. They have no GitHub token, so the run fails. With Local, HCP stores the state and the GitHub runner does the work.
 
-
 <u>Why one workspace for repo</u>: you could use one workspace for _all_ your repos, but since your repos are indipendent projects they will overwrite the single terraform state all the time.
 
 ## Create the GitHub token
@@ -72,7 +71,9 @@ The `read` lines keep the tokens out of your shell history. It's a lovely bash c
 <dd><i>raw</i>: reads all characters as they are, don't interpolate them</dd>
 
 <dt>-s</dt>
-<dd><i>silent</i>: don't echo what was typed to the terminal (that's the whole point!)</dd>
+<dd>
+  <i>silent</i>: don't echo what was typed to the terminal (that's the whole point!)
+</dd>
 
 <dt>-p "HCP token:"</dt>
 <dd><i>prompt</i>: use the string as prompt</dd>
@@ -138,7 +139,6 @@ env:
 ```
 
 An example file is in [this repo](https://github.com/gotofritz/griot/pull/16)
-
 
 ## Gotchas
 
