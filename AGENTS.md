@@ -2,14 +2,18 @@
 
 Personal Hugo blog. Theme is a customised copy in `themes/hugo-bearblog` (not a submodule, edit freely). Deploys to GitHub Pages on push to `main`. Run `make` to list commands.
 
-## Default skills
+Read these first. They apply here, and frip manages them: don't edit them in this
+repository.
 
-Load these at the start of every session, without being asked:
+@.agents/rules/common.md
+@.agents/rules/tdd.md
+@.agents/rules/openspec.md
 
-- `caveman` (`.claude/skills/caveman/SKILL.md`) for chat replies.
-- `ponytail` (`.claude/skills/ponytail/SKILL.md`) for any code, config or workflow change.
+Where they differ, what is below wins:
 
-Caveman never applies to post text: write those in normal prose. Other vendored skills are listed in `.claude/skills/VENDORED.md`.
+- Posts are not behaviour: they need no test and no OpenSpec change.
+- The Makefile, the theme and the workflows have no tests to extend. `make qa` stands in for the test-first rule.
+- Troglodyte never applies to post text: write that in normal prose.
 
 ## Posts
 
@@ -32,8 +36,4 @@ Caveman never applies to post text: write those in normal prose. Other vendored 
 
 ## Commits and PRs
 
-- Commit messages and PR titles use Conventional Commits (`type: subject`), as in history: `post:`, `fix:`, `feat:`, `chore:`, `build:`, `ci:`, `docs:`, `refactor:`. PRs are squash-merged, so the PR title becomes the commit on `main`.
-- Imperative subject, 72 chars max. Small atomic commits.
-- Branch names: `[<issue>-]<type>-<slugified description>`, using the same types. E.g. `72-feat-add-the-post-about-bees`, or `fix-the-post-about-dolphins` with no issue. `make pr` names post branches `post-<post folder>`.
-- At session start, ask the user which branch to work on, and never use a platform-assigned branch such as `claude/...` (a SessionStart hook in `.claude/settings.json` repeats this).
-- Never push to `main` directly.
+- Types as in history: `post:`, `fix:`, `feat:`, `chore:`, `build:`, `ci:`, `docs:`, `refactor:`. Branch names use the same ones, e.g. `72-feat-add-the-post-about-bees`. `make pr` names post branches `post-<post folder>`.
