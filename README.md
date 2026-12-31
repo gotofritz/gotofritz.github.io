@@ -42,3 +42,7 @@ Requirements: `hugo` (extended), `ffmpeg`, ImageMagick, `gh` for `pr`, `publish`
 ## Thanks
 
 To Herman for creating [Bear Blog](https://bearblog.dev), and to Jan Raasch for the Hugo theme.
+
+## License
+
+[MIT](LICENSE), from the theme.
