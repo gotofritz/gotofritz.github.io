@@ -1,12 +1,18 @@
-# see https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference
+# Hugo is bumped by .github/workflows/hugo-update.yml, and dprint's plugins by
+# hand with `dprint config update`.
 version: 2
 updates:
-  # Only GitHub Actions: Hugo is bumped by .github/workflows/hugo-update.yml,
-  # and dprint's plugins by hand with `dprint config update`.
-  - package-ecosystem: "github-actions"
-    directory: "/"
+  # frip:begin tooling/dependabot
+  - package-ecosystem: github-actions
+    directory: /
     schedule:
-      interval: "monthly"
+      interval: weekly
+    commit-message:
+      prefix: ci
+      include: scope
     groups:
-      actions:
-        patterns: ["*"]
+      github-actions-minor-patch:
+        update-types: [minor, patch]
+    exclude-paths:
+      - .github/workflows/terraform.yml
+  # frip:end tooling/dependabot
