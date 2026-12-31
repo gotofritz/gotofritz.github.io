@@ -1,3 +1,5 @@
+# A Hugo template, not XML yet, and a font's licence, kept word for word.
+exclude: ^(themes/.*/rss\.xml|assets/fonts/.*/OFL\.txt)$
 repos:
   # frip:begin tooling/pre-commit
   # Checks for any language. The hooks that change line ends leave out files that

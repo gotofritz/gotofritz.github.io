@@ -12,4 +12,3 @@ Site engine: Hugo
 Theme: a butchered version of hugo-bearblog
 IDE: VS Code
 Hosted: GitHub pages
-
