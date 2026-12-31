@@ -14,6 +14,8 @@ synced:
     agents/tdd: {version: 1, path: .agents/rules/tdd.md}
     agents/troglodyte: {version: 1, path: .agents/skills/troglodyte/SKILL.md}
     github/pr-template: {version: 1, path: .github/PULL_REQUEST_TEMPLATE.md}
+    tooling/gitignore: {version: 1, path: .gitignore}
+    tooling/pre-commit: {version: 1, path: .pre-commit-config.yaml}
 not_needed:
   .: [docs/contributing, github/audit-javascript, github/pr-title, make/test]
 not_required: [hugo.yaml]
